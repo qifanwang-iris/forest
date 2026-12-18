@@ -1,0 +1,120 @@
+.winter,
+#flurries {
+  display: none;
+}
+#sky.snow .winter,
+#sky.snow #flurries {
+  display: block;
+}
+#sky.snow {
+  background: linear-gradient(#a7bce1, #f9d8ca 40%, #fef5ed 60%);
+  --tone: none;
+}
+#sky.snow[data-phase="day"] {
+  background: linear-gradient(#81b4df, #dbefff 45%, #fff);
+  --glow: #fff2a8;
+}
+#sky.snow[data-phase="dusk"] {
+  background: linear-gradient(#998cc5, #ecacc3 32%, #ffdfbd 52%);
+  --tone: sepia(0.12) hue-rotate(318deg) brightness(0.97);
+}
+#sky.snow[data-phase="moon"] {
+  background: linear-gradient(#18274d, #4d6299 45%, #9eacd5);
+  --tone: brightness(0.76) saturate(1.45);
+}
+#sky.snow #orb {
+  opacity: 0.84;
+}
+#sky.snow use[href="#flower"] {
+  display: none;
+}
+#sky.snow [fill="#80b9c8"] {
+  fill: #9bb9d5;
+}
+#sky.snow [fill="#bde3d8"],
+#sky.snow [fill="#b3dc65"] {
+  fill: #f6fcff;
+}
+#sky.snow [fill="#5aa68a"] {
+  fill: #7d9ec0;
+}
+#sky.snow [fill="#87c75c"],
+#sky.snow [fill="#9acd54"] {
+  fill: #dceefb;
+}
+#sky.snow [fill="#6cb44d"] {
+  fill: #c1d9ed;
+}
+#sky.snow [fill="#a67553"] {
+  fill: #7796b2;
+}
+#sky.snow [fill="#bf8b5c"] {
+  fill: #98afc4;
+}
+#sky.snow [stroke="#d5eb77"] {
+  stroke: #c9e0f2;
+}
+#sky.snow [fill="#34785d"],
+#sky.snow [fill="#255945"] {
+  fill: #416782;
+}
+#sky.snow [fill="#5cad59"],
+#sky.snow [fill="#489762"] {
+  fill: #749db5;
+}
+#sky.snow [fill="#91cf56"] {
+  fill: #bbdbf0;
+}
+#sky.snow [fill="#c9e56a"],
+#sky.snow [fill="#b0dd62"],
+#sky.snow [fill="#94cd53"] {
+  fill: #fffeff;
+}
+#sky.snow + #thought + #shadow {
+  background: #6b90c057;
+}
+#flurries {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+#flurries i {
+  position: absolute;
+  top: -6%;
+  width: var(--r);
+  height: var(--r);
+  background: white;
+  opacity: var(--o);
+  border-radius: 26%;
+  box-shadow: 0 0 3px #e3f4ff99;
+  animation: drift var(--d) linear infinite;
+  animation-delay: var(--delay);
+}
+#flurries i:nth-child(7n) {
+  box-shadow:
+    0 3px #fff,
+    0 -3px #fff,
+    3px 0 #fff,
+    -3px 0 #fff;
+}
+@keyframes drift {
+  0% {
+    transform: translate(0, 0);
+  }
+  32% {
+    transform: translate(var(--x), 35cqh);
+  }
+  70% {
+    transform: translate(0, 76cqh);
+  }
+  100% {
+    transform: translate(var(--x), 110cqh);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #flurries i {
+    top: var(--y);
+    animation: none;
+  }
+}

@@ -1,0 +1,271 @@
+footer {
+  padding: clamp(9px, 1.6vh, 18px) 5% max(17px, env(safe-area-inset-bottom));
+}
+.line {
+  justify-content: space-between;
+  gap: 6px;
+}
+nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(9px, 1.6vh, 16px) 4%;
+  margin-top: 11px;
+}
+nav button {
+  height: clamp(54px, 9.6vh, 94px);
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 18px;
+  border: 2px solid #80503f;
+  background: var(--bg);
+  box-shadow:
+    inset 0 4px #fffa,
+    0 4px var(--edge),
+    0 6px #80503f;
+  font-weight: bold;
+  gap: 1px;
+}
+nav svg {
+  height: 54%;
+  width: auto;
+}
+nav button:active {
+  box-shadow:
+    inset 0 2px #fffa,
+    0 2px #80503f;
+}
+dialog {
+  width: min(90%, 400px);
+  background: #fff9eb;
+  color: inherit;
+  border: 3px solid #794a39;
+  border-radius: 23px;
+  line-height: 1.65;
+}
+dialog::backdrop {
+  background: #432a2a66;
+}
+dialog button,
+#update {
+  padding: 0 10px;
+  font-size: 14px;
+  background: #ffdeb5;
+}
+#update {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  translate: -50%;
+  z-index: 5;
+}
+@media (max-height: 690px) {
+  #stats {
+    padding-block: 6px;
+    gap: 5px 5%;
+  }
+  header {
+    padding-block: 6px;
+  }
+  nav button {
+    flex-direction: row;
+    font-size: 14px;
+  }
+  #thought {
+    top: 3%;
+    font-size: 14px;
+    padding: 6px 11px;
+  }
+  #status {
+    bottom: 1%;
+    font-size: 12px;
+  }
+}
+@media (max-width: 360px) {
+  #logo {
+    display: none;
+  }
+  header {
+    gap: 5px;
+  }
+  nav svg {
+    max-width: 38px;
+  }
+  #stats article {
+    column-gap: 4px;
+  }
+}
+@media (min-width: 560px) and (min-height: 760px) {
+  body {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+  }
+  main {
+    width: 460px;
+    height: min(96dvh, 930px);
+    border: 4px solid #895845;
+    border-radius: 34px;
+    box-shadow:
+      0 8px #bb806e,
+      0 20px 50px #98543e36;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+#stats {
+  display: flex;
+  gap: 3%;
+  padding: 9px 3%;
+  margin-bottom: 12px;
+}
+#stats article {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+}
+#stats article svg {
+  width: clamp(20px, 6vw, 27px);
+  height: auto;
+}
+#stats article div {
+  flex: 1;
+  margin: 0;
+  height: 11px;
+}
+#clock {
+  width: 36px;
+  height: 36px;
+  overflow: visible;
+}
+footer {
+  padding-top: 6px;
+}
+nav {
+  margin-top: 4px;
+}
+#sky,
+#sky > svg,
+#stars {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+#sky {
+  background: linear-gradient(#ffb495, #ffdfac 33%, #fff3c5 56%);
+  --tone: sepia(0.16) saturate(0.92);
+  --glow: #ffdc74;
+}
+#sky[data-phase="day"] {
+  background: linear-gradient(#60c1f7, #b7f1ff 50%);
+  --tone: none;
+  --glow: #ffeb75;
+}
+#sky[data-phase="dusk"] {
+  background: linear-gradient(#987ccc, #fb9390 30%, #ffca7a 54%);
+  --tone: sepia(0.38) saturate(1.2) hue-rotate(-28deg) brightness(0.87);
+  --glow: #ff934d;
+}
+#sky[data-phase="moon"] {
+  background: linear-gradient(#212355, #5956a5 42%, #9982c6 66%);
+  --tone: hue-rotate(74deg) saturate(0.65) brightness(0.54);
+  --glow: #c3dcff;
+}
+#sky[data-phase="moon"] svg > g:first-of-type {
+  opacity: 0.16;
+}
+#valley {
+  filter: var(--tone);
+}
+#stars {
+  display: none;
+}
+#stars i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #fff6b8;
+  animation: shine 3s ease-in-out infinite;
+}
+#stars i:nth-child(4n) {
+  box-shadow:
+    3px 0 #fff9,
+    0 3px #fff9,
+    -3px 0 #fff9,
+    0 -3px #fff9;
+}
+@keyframes shine {
+  50% {
+    opacity: 0.35;
+  }
+}
+#sky[data-phase="moon"] #stars {
+  display: block;
+}
+#orb {
+  position: absolute;
+  translate: -50% -50%;
+  width: 11%;
+  aspect-ratio: 1;
+  background: #fff9b2;
+  border: 4px solid var(--glow);
+  box-shadow:
+    0 0 0 6px #fff8ba4d,
+    0 0 28px 10px var(--glow);
+}
+#sky[data-phase="moon"] #orb {
+  background: #fffde1;
+  box-shadow: 0 0 22px #abb9ff;
+}
+#sky[data-phase="moon"] #orb:before {
+  content: "";
+  position: absolute;
+  width: 24%;
+  height: 24%;
+  left: 13%;
+  top: 18%;
+  background: #d4ddf4;
+  box-shadow: 12px 14px #d4ddf4;
+}
+#room.night:after {
+  pointer-events: none;
+  z-index: 0;
+  background: #2923514d;
+}
+#thought,
+#pet,
+#note,
+.fx {
+  z-index: 2;
+}
+#thought {
+  top: 18%;
+  max-width: 74%;
+  font-size: clamp(14px, 3.9vw, 17px);
+  padding: 8px 14px;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+#portrait {
+  width: 100%;
+  height: 100%;
+}
+#pet {
+  bottom: 14%;
+}
+#shadow {
+  bottom: 11%;
+  background: #36533559;
+}
+#snack {
+  position: absolute;
+  top: 63%;
+  left: 38%;
+  width: 24%;
+  opacity: 0;
+}

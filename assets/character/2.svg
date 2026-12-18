@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 254" overflow="visible" stroke="#341e1c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="#e9ac76">
+<defs><path id="head" d="M18 111Q15 78 34 54C14 29 50 3 65 25Q69 30 69 37Q99 32 129 37C132 4 184 17 166 52Q186 79 182 110C211 153 162 175 101 175S-10 154 18 111Z"/><clipPath id="mask"><use href="#head"/></clipPath></defs>
+<g id="body" transform="translate(100 252) scale(1 1) translate(-100 -252)"><path d="M52 156Q39 196 47 244Q52 254 87 250Q100 249 100 219Q99 251 114 251Q154 255 155 243Q160 191 146 156Z"/>
+<path fill="#fffbea" stroke="none" d="M52 166H148Q151 220 100 220T52 166"/>
+<path stroke="#dda575" stroke-width="6" fill="none" d="M87 190q13-5 25-3l-23 21 25-3"/>
+<g fill="#fffbea"><path id="left" d="M58 166C9 181 9 225 48 204L56 184"/><path id="right" d="M142 166C191 181 191 225 152 204L144 184"/></g></g>
+CLOTH<g transform="translate(100 0) scale(1 1) translate(-100 0)"><g id="face"><use href="#head" stroke="none"/><g clip-path="url(#mask)" stroke="none"><ellipse cx="100" cy="159" rx="69" ry="41" fill="#fffbe6"/><g fill="#f39783"><circle cx="24" cy="149" r="36"/><circle cx="176" cy="149" r="36"/></g></g><use href="#head" fill="none"/>
+<path fill="none" d="M79 61Q84 80 97 85M91 59Q101 65 116 65"/>
+<g id="eyes" fill="#24161a" stroke="none"><g id="eyeL"><rect x="63" y="112" width="16" height="21" rx="5"/><circle cx="69" cy="118" r="4" fill="white"/></g><g id="eyeR"><rect x="121" y="112" width="16" height="21" rx="5"/><circle cx="127" cy="118" r="4" fill="white"/></g></g>
+<g fill="none" stroke-width="5"><path id="happyL" d="M63 125Q71 111 79 123"/><path id="happyR" d="M121 123Q129 111 137 125"/><path id="closed" d="M63 121q8 7 16 0m42 0q8 7 16 0"/><path id="brow" d="M60 102l18 8m44 0 18-8"/>
+<ellipse cx="100" cy="133" rx="6.5" ry="4.8" fill="#f18d7e" stroke="none"/>
+<path id="tongue" fill="#ff94a5" d="M90 147Q100 171 110 147L100 143Z"/>
+<path id="smile" d="M84 143Q89 151 100 144Q111 151 116 143"/>
+<path id="sad" d="M92 151q8-8 16 0"/><ellipse id="oh" fill="#f49a98" cx="100" cy="148" rx="5" ry="6"/>
+</g>HAT</g></g>HELD</svg>

@@ -1,0 +1,25 @@
+@keyframes breathe {
+  50% {
+    transform: scale(1.015, 0.971);
+  }
+}
+@keyframes blink {
+  0%,
+  45%,
+  49%,
+  100% {
+    transform: scaleY(1);
+  }
+  47% {
+    transform: scaleY(0.08);
+  }
+}
+.fx {
+  position: absolute;
+  pointer-events: none;
+  width: 32px;
+  height: 32px;
+  font-size: 24px;
+  color: #97655b;
+  font-weight: bold;
+}

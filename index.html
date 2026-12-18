@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#fff7e6" />
+    <title>binini的森林</title>
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/animation.css" />
+    <link rel="stylesheet" href="./css/game.css" />
+    <link rel="stylesheet" href="./css/panels.css" />
+    <link rel="stylesheet" href="./css/weather.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div id="logo"></div>
+        <div>
+          <h1>binini的森林</h1>
+          <span id="age"></span>
+        </div>
+        <i></i><button id="audioBtn" aria-label="音效"></button
+        ><button id="album" aria-label="成长图鉴"></button
+        ><button id="config" aria-label="设置和存档"></button>
+      </header>
+      <section id="stats"></section>
+      <section id="room">
+        <div id="sky" aria-hidden="true">
+          <div id="stars"></div>
+          <div id="orb"></div>
+          <div id="flurries"></div>
+        </div>
+        <div id="thought" aria-live="polite"></div>
+        <div id="shadow"></div>
+        <button id="pet" aria-label="抚摸 binini">
+          <div id="portrait"></div>
+          <div id="snack">
+            <svg viewBox="0 0 40 40">
+              <g stroke="#3d3865" stroke-width="2.5">
+                <circle cx="20" cy="23" r="14" fill="#7265c9" />
+                <path
+                  fill="#58529c"
+                  d="M12 13l6 1 3-5 2 5 6-1-4 5 2 4-7-2-5 2 1-5z"
+                />
+                <path fill="#91ce68" d="M21 10Q23 0 36 4Q32 14 21 10Z" />
+                <path stroke="#c3ceff" stroke-linecap="round" d="M11 24l2 4" />
+              </g>
+            </svg>
+          </div>
+        </button>
+        <button id="note" hidden>
+          binini 离家出走了……<br />桌上留着纸条：“我想静一静。”<br /><b
+            >接它回家</b
+          >
+        </button>
+      </section>
+      <footer>
+        <div class="line">
+          <strong>照顾 binini</strong
+          ><svg
+            id="clock"
+            role="img"
+            aria-label="半小时转一圈"
+            viewBox="0 0 48 48"
+            stroke="#653e38"
+            stroke-width="3"
+            stroke-linecap="round"
+          >
+            <path fill="#fc9887" d="M5 18Q0 0 19 6ZM29 6Q48 0 43 18Z" />
+            <path d="M14 37l-4 7m24-7 4 7" />
+            <circle cx="24" cy="25" r="18" fill="#ffcb6b" />
+            <circle cx="24" cy="25" r="14" fill="#fffdf3" stroke="none" />
+            <path d="M24 14v1m0 20v1m-11-11h1m20 0h1" />
+            <path id="hand" stroke="#d95460" d="M24 25V16" />
+            <circle cx="24" cy="25" r="1.5" />
+          </svg>
+        </div>
+        <nav></nav>
+      </footer>
+      <button id="update" hidden>新版到啦 · 保存并刷新</button>
+      <dialog>
+        <div class="line">
+          <strong>森林设置</strong><button id="closeBtn">关闭</button>
+        </div>
+        <p>
+          现实 8 小时算一天，第 4 天进入少年期，第 8
+          天成年。每半小时结算，离线也会补算。饱腹、心情、清洁太低会影响健康。
+        </p>
+        <p>
+          晚上 8 点至早上 7 点可以睡觉，睡着后暂停消耗。每次吃药立即恢复 12
+          点健康，未满时可以连续吃药。抚摸不改变数值。
+        </p>
+        <div class="line">
+          <button id="backup">导出存档</button
+          ><button id="importBtn">导入存档</button
+          ><button id="full">全屏</button>
+        </div>
+        <button id="recover" disabled>恢复上次备份</button
+        ><input type="file" id="file" accept=".json,application/json" hidden />
+        <p id="storage" role="status">
+          自动保存在当前浏览器。换设备或清除数据前，请导出存档。
+        </p>
+      </dialog>
+      <dialog id="book" aria-labelledby="albumName">
+        <div class="line">
+          <strong id="albumName">成长图鉴</strong
+          ><button id="done">关闭</button>
+        </div>
+        <div id="gallery">
+          <button class="agePick">
+            <div class="mini"></div>
+            <b>宝宝</b><small></small></button
+          ><button class="agePick">
+            <div class="mini"></div>
+            <b>少年</b><small></small></button
+          ><button class="agePick">
+            <div class="mini"></div>
+            <b>成年</b><small></small>
+          </button>
+        </div>
+        <p id="hint"></p>
+        <strong id="gearTitle">道具栏</strong>
+        <div id="gear"></div>
+        <div id="confirmGear"><button id="apply">应用搭配</button></div>
+      </dialog>
+    </main>
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
