@@ -1,7 +1,6 @@
 import { icon } from "../../assets/icons/icons.js";
 import { build } from "../data/config.js";
 import { STEP } from "../data/balance.js";
-import { defaults } from "../data/items.js";
 import { salutations, snowWords } from "../data/dialogues.js";
 import { stageAt, daysAt, appearance } from "../state/growth.js";
 import { state } from "../state/conditions.js";
@@ -96,7 +95,7 @@ export function mount(store, repo, status, canReload) {
     document.querySelector("nav").append(btn);
   }
   function fitted(i) {
-    return stage() === 2 ? s.outfits[i] : defaults[i];
+    return s.outfits[i];
   }
 
   const gallery = wardrobePanel({

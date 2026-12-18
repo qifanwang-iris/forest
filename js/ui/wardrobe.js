@@ -11,10 +11,12 @@ export function wardrobePanel({
   chime,
   store,
 }) {
-  let selected = 0,
+  let previewStage,
+    selected = 0,
     pending;
   const cards = [...document.querySelectorAll(".agePick")];
   function loadPlan() {
+    previewStage = stage();
     selected = look();
     pending = [...fitted(selected)];
   }
@@ -26,7 +28,7 @@ export function wardrobePanel({
   }
   function gallery() {
     const adult = stage() === 2;
-    if (!adult) loadPlan();
+    if (previewStage !== stage()) loadPlan();
     cards.forEach((card, i) => {
       card.disabled = !adult;
       card.setAttribute("aria-pressed", selected === i);
@@ -45,9 +47,8 @@ export function wardrobePanel({
     });
     $("hint").textContent = adult
       ? "每类限选一件，每种形态单独保存搭配。"
-      : "第 8 天成年后，可自由切换形态和道具。";
+      : "现在就能换装，第 8 天起可自由切换形态。";
     for (let el of $("gear").querySelectorAll("button")) {
-      el.disabled = !adult;
       el.setAttribute(
         "aria-pressed",
         el.dataset.item === pending[+el.dataset.slot],
@@ -55,12 +56,8 @@ export function wardrobePanel({
     }
     const dirty =
       selected !== look() || pending.some((v, j) => v !== fitted(selected)[j]);
-    $("apply").disabled = !adult || !dirty;
-    $("apply").textContent = !adult
-      ? "成年后解锁"
-      : dirty
-        ? "应用搭配"
-        : "已应用";
+    $("apply").disabled = !dirty;
+    $("apply").textContent = dirty ? "应用搭配" : "已应用";
   }
   slots.forEach((options, j) => {
     const row = document.createElement("div");
@@ -83,10 +80,9 @@ export function wardrobePanel({
         "</svg>" +
         namesByItem[item];
       b.onclick = () => {
-        if (stage() === 2) {
-          pending[j] = item;
-          gallery();
-        }
+        if (previewStage !== stage()) loadPlan();
+        pending[j] = item;
+        gallery();
       };
       row.append(b);
     }

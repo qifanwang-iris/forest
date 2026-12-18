@@ -1,0 +1,2844 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#fff7e6" />
+    <meta name="forest-offline" content="1"/><title>binini的森林</title>
+    <style>* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background-color: #f9dcd1;
+  background-image:
+    linear-gradient(90deg, #fff4 50%, transparent 50%),
+    linear-gradient(#fff4 50%, transparent 50%);
+  background-size: 48px 48px;
+  color: #603d34;
+  font:
+    16px "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+}
+button {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.18s;
+}
+button:active {
+  transform: translateY(3px) scale(0.96);
+}
+main {
+  margin: auto;
+  max-width: 500px;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
+  background: #fff7e6;
+  box-shadow: 0 0 35px #9f5f4929;
+  overflow: hidden;
+  padding-top: env(safe-area-inset-top);
+  user-select: none;
+}
+header,
+.line,
+nav button,
+#stats article {
+  display: flex;
+  align-items: center;
+}
+header {
+  padding: clamp(7px, 1.8vh, 18px) 4% 10px;
+  gap: 8px;
+}
+header i {
+  flex: 1;
+}
+h1 {
+  font-size: clamp(17px, 5.2vw, 23px);
+  margin: 0 0 1px;
+  letter-spacing: 0.3px;
+}
+span,
+small {
+  font-size: 14px;
+  color: #895e50;
+}
+header button,
+dialog button,
+#update {
+  background: #fffdf4;
+  border: 2px solid #875748;
+  box-shadow: 0 3px #ce9779;
+  border-radius: 13px;
+  min-width: 37px;
+  height: 37px;
+  font-weight: bold;
+}
+svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+header button svg {
+  padding: 5px;
+}
+#logo {
+  width: 45px;
+  height: 45px;
+}
+#stats {
+  margin: 0 4% clamp(10px, 1.7vh, 18px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px 6%;
+  background: #fffdf6;
+  border: 2px solid #bf8668;
+  box-shadow: 0 3px #ebc7a6;
+  padding: 10px 4%;
+  border-radius: 19px;
+}
+#stats article {
+  display: grid;
+  grid-template-columns: 28px auto 1fr;
+  column-gap: 7px;
+  font-size: 14px;
+  font-weight: bold;
+  position: relative;
+}
+article svg {
+  grid-row: span 2;
+}
+article b {
+  text-align: right;
+  font-family: monospace;
+  font-size: 16px;
+}
+article div {
+  grid-column: 2/4;
+  background: #f4e4d4;
+  border-radius: 6px;
+  height: 10px;
+  margin-top: 3px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px #c69475;
+}
+article i {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 12px, #fff5 12px 14px),
+    var(--bar);
+  transition: width 0.55s;
+}
+#room {
+  position: relative;
+  flex: 1;
+  border-block: 3px solid #945f46;
+  isolation: isolate;
+  container-type: size;
+}
+#room.night:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #342e6680;
+}
+#thought,
+#status,
+#note {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  border: 2px solid #794a39;
+  border-radius: 17px;
+  background: #fffef4;
+  box-shadow: 0 4px #8f543430;
+  text-align: center;
+  font-weight: bold;
+}
+#thought {
+  top: 8%;
+  padding: 10px 15px;
+  max-width: 85%;
+  width: max-content;
+  z-index: 2;
+  pointer-events: none;
+}
+#thought:after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 46%;
+  background: #fffef4;
+  width: 12px;
+  height: 12px;
+  border: solid #794a39;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+#status {
+  bottom: 2%;
+  padding: 3px 13px;
+  font-size: 14px;
+  background: #fff5d9;
+  white-space: nowrap;
+}
+#note {
+  top: 32%;
+  padding: 18px;
+  width: max-content;
+  line-height: 2;
+  rotate: -3deg;
+}
+#note b {
+  color: #be524c;
+}
+#shadow {
+  position: absolute;
+  bottom: 15%;
+  background: #bf685e66;
+  border-radius: 50%;
+  width: 32%;
+  height: 6%;
+  left: 34%;
+}
+#pet {
+  position: absolute;
+  height: var(--size, 57%);
+  bottom: 18%;
+  left: 50%;
+  translate: -50% 0;
+  aspect-ratio: 200/254;
+  max-width: 52%;
+  transform-origin: bottom;
+  touch-action: none;
+  animation: breathe 3.6s ease-in-out infinite;
+}
+#face {
+  transform-origin: 100px 170px;
+  transition: transform 0.55s;
+}
+#eyes {
+  transform-origin: 100px 122px;
+  animation: blink 4.7s infinite;
+}
+#left,
+#right {
+  transition: transform 0.48s cubic-bezier(0.3, 0.9, 0.4, 1.35);
+  transform-origin: 55px 172px;
+}
+#right {
+  transform-origin: 145px 172px;
+}
+.wave #right {
+  transform: rotate(-105deg);
+}
+.both #left {
+  transform: rotate(99deg);
+}
+.both #right {
+  transform: rotate(-99deg);
+}
+.hug #left {
+  transform: rotate(-77deg);
+}
+.hug #right {
+  transform: rotate(77deg);
+}
+.wave #face {
+  transform: rotate(-7deg);
+}
+#happyL,
+#happyR,
+#closed,
+#oh,
+#brow,
+#sad,
+#tongue,
+.wink #eyeR,
+.joy #eyes,
+.tired #eyes,
+.mad #smile,
+.tired #smile,
+.wow #smile {
+  display: none;
+}
+.wink #happyR,
+.joy #happyL,
+.joy #happyR,
+.tired #closed,
+.mad #brow,
+.mad #sad,
+.tired #oh,
+.wow #oh,
+.laugh #tongue {
+  display: block;
+}
+.tired #face {
+  transform: translateY(9px) rotate(6deg);
+}
+.mad #face {
+  transform: translateY(6px) rotate(-5deg);
+}
+</style>
+    <style>@keyframes breathe {
+  50% {
+    transform: scale(1.015, 0.971);
+  }
+}
+@keyframes blink {
+  0%,
+  45%,
+  49%,
+  100% {
+    transform: scaleY(1);
+  }
+  47% {
+    transform: scaleY(0.08);
+  }
+}
+.fx {
+  position: absolute;
+  pointer-events: none;
+  width: 32px;
+  height: 32px;
+  font-size: 24px;
+  color: #97655b;
+  font-weight: bold;
+}
+</style>
+    <style>footer {
+  padding: clamp(9px, 1.6vh, 18px) 5% max(17px, env(safe-area-inset-bottom));
+}
+.line {
+  justify-content: space-between;
+  gap: 6px;
+}
+nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(9px, 1.6vh, 16px) 4%;
+  margin-top: 11px;
+}
+nav button {
+  height: clamp(54px, 9.6vh, 94px);
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 18px;
+  border: 2px solid #80503f;
+  background: var(--bg);
+  box-shadow:
+    inset 0 4px #fffa,
+    0 4px var(--edge),
+    0 6px #80503f;
+  font-weight: bold;
+  gap: 1px;
+}
+nav svg {
+  height: 54%;
+  width: auto;
+}
+nav button:active {
+  box-shadow:
+    inset 0 2px #fffa,
+    0 2px #80503f;
+}
+dialog {
+  width: min(90%, 400px);
+  background: #fff9eb;
+  color: inherit;
+  border: 3px solid #794a39;
+  border-radius: 23px;
+  line-height: 1.65;
+}
+dialog::backdrop {
+  background: #432a2a66;
+}
+dialog button,
+#update {
+  padding: 0 10px;
+  font-size: 14px;
+  background: #ffdeb5;
+}
+#update {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  translate: -50%;
+  z-index: 5;
+}
+@media (max-height: 690px) {
+  #stats {
+    padding-block: 6px;
+    gap: 5px 5%;
+  }
+  header {
+    padding-block: 6px;
+  }
+  nav button {
+    flex-direction: row;
+    font-size: 14px;
+  }
+  #thought {
+    top: 3%;
+    font-size: 14px;
+    padding: 6px 11px;
+  }
+  #status {
+    bottom: 1%;
+    font-size: 12px;
+  }
+}
+@media (max-width: 360px) {
+  #logo {
+    display: none;
+  }
+  header {
+    gap: 5px;
+  }
+  nav svg {
+    max-width: 38px;
+  }
+  #stats article {
+    column-gap: 4px;
+  }
+}
+@media (min-width: 560px) and (min-height: 760px) {
+  body {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+  }
+  main {
+    width: 460px;
+    height: min(96dvh, 930px);
+    border: 4px solid #895845;
+    border-radius: 34px;
+    box-shadow:
+      0 8px #bb806e,
+      0 20px 50px #98543e36;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+#stats {
+  display: flex;
+  gap: 3%;
+  padding: 9px 3%;
+  margin-bottom: 12px;
+}
+#stats article {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+}
+#stats article svg {
+  width: clamp(20px, 6vw, 27px);
+  height: auto;
+}
+#stats article div {
+  flex: 1;
+  margin: 0;
+  height: 11px;
+}
+#clock {
+  width: 36px;
+  height: 36px;
+  overflow: visible;
+}
+footer {
+  padding-top: 6px;
+}
+nav {
+  margin-top: 4px;
+}
+#sky,
+#sky > svg,
+#stars {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+#sky {
+  background: linear-gradient(#ffb495, #ffdfac 33%, #fff3c5 56%);
+  --tone: sepia(0.16) saturate(0.92);
+  --glow: #ffdc74;
+}
+#sky[data-phase="day"] {
+  background: linear-gradient(#60c1f7, #b7f1ff 50%);
+  --tone: none;
+  --glow: #ffeb75;
+}
+#sky[data-phase="dusk"] {
+  background: linear-gradient(#987ccc, #fb9390 30%, #ffca7a 54%);
+  --tone: sepia(0.38) saturate(1.2) hue-rotate(-28deg) brightness(0.87);
+  --glow: #ff934d;
+}
+#sky[data-phase="moon"] {
+  background: linear-gradient(#212355, #5956a5 42%, #9982c6 66%);
+  --tone: hue-rotate(74deg) saturate(0.65) brightness(0.54);
+  --glow: #c3dcff;
+}
+#sky[data-phase="moon"] svg > g:first-of-type {
+  opacity: 0.16;
+}
+#valley {
+  filter: var(--tone);
+}
+#stars {
+  display: none;
+}
+#stars i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #fff6b8;
+  animation: shine 3s ease-in-out infinite;
+}
+#stars i:nth-child(4n) {
+  box-shadow:
+    3px 0 #fff9,
+    0 3px #fff9,
+    -3px 0 #fff9,
+    0 -3px #fff9;
+}
+@keyframes shine {
+  50% {
+    opacity: 0.35;
+  }
+}
+#sky[data-phase="moon"] #stars {
+  display: block;
+}
+#orb {
+  position: absolute;
+  translate: -50% -50%;
+  width: 11%;
+  aspect-ratio: 1;
+  background: #fff9b2;
+  border: 4px solid var(--glow);
+  box-shadow:
+    0 0 0 6px #fff8ba4d,
+    0 0 28px 10px var(--glow);
+}
+#sky[data-phase="moon"] #orb {
+  background: #fffde1;
+  box-shadow: 0 0 22px #abb9ff;
+}
+#sky[data-phase="moon"] #orb:before {
+  content: "";
+  position: absolute;
+  width: 24%;
+  height: 24%;
+  left: 13%;
+  top: 18%;
+  background: #d4ddf4;
+  box-shadow: 12px 14px #d4ddf4;
+}
+#room.night:after {
+  pointer-events: none;
+  z-index: 0;
+  background: #2923514d;
+}
+#thought,
+#pet,
+#note,
+.fx {
+  z-index: 2;
+}
+#thought {
+  top: 18%;
+  max-width: 74%;
+  font-size: clamp(14px, 3.9vw, 17px);
+  padding: 8px 14px;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+#portrait {
+  width: 100%;
+  height: 100%;
+}
+#pet {
+  bottom: 14%;
+}
+#shadow {
+  bottom: 11%;
+  background: #36533559;
+}
+#snack {
+  position: absolute;
+  top: 63%;
+  left: 38%;
+  width: 24%;
+  opacity: 0;
+}
+</style>
+    <style>#book {
+  width: min(96%, 480px);
+  max-height: 90dvh;
+  padding: 16px;
+  user-select: text;
+}
+#gallery {
+  display: flex;
+  gap: 6px;
+  margin-top: 14px;
+}
+.agePick {
+  height: auto;
+  flex: 1;
+  background: #fffdf7;
+  padding: 5px;
+  border-color: #d8bc9c;
+}
+.agePick[aria-pressed="true"] {
+  background: #e0ddff;
+  border-color: #72549a;
+}
+.agePick svg {
+  width: 100%;
+  height: 100px;
+  object-position: bottom;
+}
+.agePick:nth-child(1) svg {
+  padding-top: 23px;
+}
+.agePick:nth-child(2) svg {
+  padding-top: 12px;
+}
+@container (height < 360px) {
+  #thought {
+    top: 12%;
+    padding: 5px 10px;
+    font-size: 14px;
+  }
+}
+@container (height < 280px) {
+  #thought {
+    top: 4%;
+    font-size: 13px;
+  }
+}
+@media (max-width: 360px) {
+  #stats {
+    gap: 2%;
+  }
+  #stats article {
+    gap: 2px;
+  }
+  #book {
+    padding: 10px;
+  }
+}
+#book > .line:first-child {
+  position: sticky;
+  top: -16px;
+  z-index: 2;
+  background: #fff9eb;
+  padding: 8px 0;
+}
+@container (height < 360px) {
+  #thought {
+    top: 22%;
+  }
+  #orb {
+    width: 9%;
+  }
+}
+
+#thought.long {
+  max-height: 27%;
+  overflow-y: auto;
+  pointer-events: auto;
+}
+#thought.long:after {
+  display: none;
+}
+
+#album {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#gallery {
+  gap: 9px;
+  margin-top: 18px;
+}
+#book {
+  width: min(94%, 450px);
+  padding: 18px;
+}
+#albumName {
+  font-size: 20px;
+}
+#gallery .agePick {
+  min-width: 0;
+  padding: 6px 2px 10px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  cursor: pointer;
+}
+#gallery .agePick:disabled {
+  color: inherit;
+  opacity: 1;
+  cursor: default;
+}
+#gallery .agePick svg {
+  width: 78%;
+  height: 125px;
+  margin-bottom: 6px;
+}
+#gallery .agePick:nth-child(2) svg {
+  margin-right: 10%;
+}
+#gallery .agePick small {
+  font-size: 13px;
+  font-weight: 400;
+}
+#hint {
+  margin: 17px 0 0;
+  font-size: 14px;
+}
+@media (max-width: 360px) {
+  #book {
+    padding: 12px;
+  }
+  #gallery {
+    gap: 6px;
+  }
+  #gallery .agePick svg {
+    height: 98px;
+  }
+}
+
+#book {
+  padding: 14px 16px;
+  max-height: 94dvh;
+  width: min(96vw, 465px);
+  overscroll-behavior: contain;
+}
+#book > .line:first-child {
+  top: -14px;
+  padding: 6px 0 10px;
+}
+#book #gallery {
+  margin-top: 3px;
+  gap: 8px;
+}
+#book #gallery .agePick {
+  padding: 4px 0 6px;
+  line-height: 1.45;
+}
+#gallery .mini {
+  width: 100%;
+  display: flex;
+  align-items: end;
+  height: clamp(85px, 15dvh, 138px);
+}
+#book #gallery .agePick svg {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  height: 100%;
+}
+#book #gallery .agePick:first-child svg {
+  height: 86%;
+}
+#book #gallery .agePick:nth-child(2) svg {
+  height: 94%;
+}
+#book #hint {
+  margin: 13px 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+#gear {
+  display: grid;
+  gap: 10px;
+  margin: 9px 0 4px;
+}
+#gearTitle {
+  border-top: 2px dashed #e8c9ac;
+  padding-top: 9px;
+  display: block;
+}
+.rack {
+  display: grid;
+  grid-template-columns: 36px repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  align-items: center;
+  font-size: 14px;
+}
+.rack button {
+  position: relative;
+  height: auto;
+  padding: 5px 0;
+  border: 1.75px solid #d1a685;
+  box-shadow: 0 2px #e0bd98;
+  line-height: 1.45;
+  font-size: clamp(12px, 3.45vw, 14px);
+  min-height: 58px;
+  white-space: nowrap;
+}
+.rack button svg {
+  height: clamp(29px, 4.8dvh, 42px);
+  margin-bottom: 3px;
+}
+.rack button[aria-pressed="true"] {
+  background: #def2d8;
+  border-color: #568065;
+  box-shadow: 0 2px #7eaa85;
+}
+.rack button[aria-pressed="true"]:after {
+  content: "✓";
+  position: absolute;
+  right: -4px;
+  top: -5px;
+  background: #456c52;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 12px;
+  width: 16px;
+  line-height: 16px;
+}
+#gear button:disabled {
+  cursor: default;
+  opacity: 0.78;
+  color: inherit;
+}
+#gear button:disabled:active,
+#gallery button:disabled:active {
+  transform: none;
+}
+#apply {
+  background: #ffda87;
+  width: 100%;
+  height: 42px;
+  font-size: 16px;
+}
+#apply:disabled {
+  color: #795947;
+  background: #f2e3cf;
+  border-color: #bb9476;
+  cursor: default;
+}
+#confirmGear {
+  position: sticky;
+  bottom: -14px;
+  background: #fff9eb;
+  padding: 12px 0 8px;
+}
+#portrait[data-wind="true"] #right {
+  transform: none;
+}
+@media (max-width: 350px) {
+  #book {
+    padding-inline: 9px;
+  }
+  .rack {
+    grid-template-columns: 30px repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .rack button {
+    font-size: 11px;
+  }
+}
+@media (max-height: 680px) {
+  #book {
+    padding-block: 9px;
+  }
+  .rack button {
+    min-height: 49px;
+    padding: 3px 0;
+  }
+  #gear {
+    gap: 7px;
+  }
+  #book #hint {
+    margin: 10px 0;
+  }
+  #confirmGear {
+    bottom: -9px;
+  }
+  #book > .line:first-child {
+    top: -9px;
+  }
+}
+
+#room[data-cap="0"] #thought {
+  top: 14%;
+}
+#room[data-cap="1"] #thought {
+  top: 11%;
+}
+#room[data-cap="2"] #thought {
+  top: 9%;
+}
+@container (height < 370px) {
+  #room #thought {
+    top: 10%;
+    max-width: 90%;
+    padding: 5px 9px;
+    font-size: 13px;
+  }
+  #room[data-cap="1"] #thought,
+  #room[data-cap="2"] #thought {
+    top: 4%;
+  }
+  #room[data-cap="0"] #thought {
+    top: 7%;
+  }
+}
+@media (max-height: 620px) {
+  #book #gallery .agePick {
+    padding-bottom: 3px;
+  }
+  #gallery .mini {
+    height: 74px;
+  }
+  #book #hint {
+    margin: 8px 0;
+  }
+  #gearTitle {
+    padding-top: 4px;
+  }
+  #gear {
+    margin-top: 5px;
+  }
+  #confirmGear {
+    padding-top: 6px;
+  }
+  #apply {
+    height: 36px;
+  }
+  #book > .line:first-child {
+    padding-top: 2px;
+    padding-bottom: 5px;
+  }
+}
+
+#recover {
+  width: 100%;
+  margin-top: 12px;
+  background: #d9efdc;
+}
+#recover:disabled {
+  opacity: 0.52;
+}
+#storage {
+  line-height: 1.6;
+}
+</style>
+    <style>.winter,
+#flurries {
+  display: none;
+}
+#sky.snow .winter,
+#sky.snow #flurries {
+  display: block;
+}
+#sky.snow {
+  background: linear-gradient(#a7bce1, #f9d8ca 40%, #fef5ed 60%);
+  --tone: none;
+}
+#sky.snow[data-phase="day"] {
+  background: linear-gradient(#81b4df, #dbefff 45%, #fff);
+  --glow: #fff2a8;
+}
+#sky.snow[data-phase="dusk"] {
+  background: linear-gradient(#998cc5, #ecacc3 32%, #ffdfbd 52%);
+  --tone: sepia(0.12) hue-rotate(318deg) brightness(0.97);
+}
+#sky.snow[data-phase="moon"] {
+  background: linear-gradient(#18274d, #4d6299 45%, #9eacd5);
+  --tone: brightness(0.76) saturate(1.45);
+}
+#sky.snow #orb {
+  opacity: 0.84;
+}
+#sky.snow use[href="#flower"] {
+  display: none;
+}
+#sky.snow [fill="#80b9c8"] {
+  fill: #9bb9d5;
+}
+#sky.snow [fill="#bde3d8"],
+#sky.snow [fill="#b3dc65"] {
+  fill: #f6fcff;
+}
+#sky.snow [fill="#5aa68a"] {
+  fill: #7d9ec0;
+}
+#sky.snow [fill="#87c75c"],
+#sky.snow [fill="#9acd54"] {
+  fill: #dceefb;
+}
+#sky.snow [fill="#6cb44d"] {
+  fill: #c1d9ed;
+}
+#sky.snow [fill="#a67553"] {
+  fill: #7796b2;
+}
+#sky.snow [fill="#bf8b5c"] {
+  fill: #98afc4;
+}
+#sky.snow [stroke="#d5eb77"] {
+  stroke: #c9e0f2;
+}
+#sky.snow [fill="#34785d"],
+#sky.snow [fill="#255945"] {
+  fill: #416782;
+}
+#sky.snow [fill="#5cad59"],
+#sky.snow [fill="#489762"] {
+  fill: #749db5;
+}
+#sky.snow [fill="#91cf56"] {
+  fill: #bbdbf0;
+}
+#sky.snow [fill="#c9e56a"],
+#sky.snow [fill="#b0dd62"],
+#sky.snow [fill="#94cd53"] {
+  fill: #fffeff;
+}
+#sky.snow + #thought + #shadow {
+  background: #6b90c057;
+}
+#flurries {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+#flurries i {
+  position: absolute;
+  top: -6%;
+  width: var(--r);
+  height: var(--r);
+  background: white;
+  opacity: var(--o);
+  border-radius: 26%;
+  box-shadow: 0 0 3px #e3f4ff99;
+  animation: drift var(--d) linear infinite;
+  animation-delay: var(--delay);
+}
+#flurries i:nth-child(7n) {
+  box-shadow:
+    0 3px #fff,
+    0 -3px #fff,
+    3px 0 #fff,
+    -3px 0 #fff;
+}
+@keyframes drift {
+  0% {
+    transform: translate(0, 0);
+  }
+  32% {
+    transform: translate(var(--x), 35cqh);
+  }
+  70% {
+    transform: translate(0, 76cqh);
+  }
+  100% {
+    transform: translate(var(--x), 110cqh);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #flurries i {
+    top: var(--y);
+    animation: none;
+  }
+}
+</style>
+  <style>dialog:not(#book){max-height:88vh;max-height:88dvh;overscroll-behavior:contain;padding:16px;scrollbar-width:thin}
+dialog:not(#book)>.line:first-child{position:sticky;top:-16px;background:#fff9eb;padding:12px 0;z-index:2}
+dialog:not(#book) p,#packList{font-size:13px;line-height:1.6;margin:9px 0;color:#82594b}
+.forest-tools section{background:#ffefda;margin:12px 0 0;padding:12px;border-radius:16px;border:1px solid #efcfad}
+.forest-tools .grove{background:#edf5e5;border-color:#cddcb9}
+.forest-tools .line{gap:6px;justify-content:space-between}
+.forest-tools button{font-size:13px;padding:0 6px;background:#fffdf4}
+.forest-tools .pair{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#addPack,#getNew{width:100%;background:#cfe9c3}
+#visit{color:#46613f;font-size:14px;font-weight:bold}
+#packList>div{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-top:1px dashed #c2d5b2;gap:8px;overflow-wrap:anywhere}
+#packList small{display:block;font-size:12px}
+#packList button{flex:none;background:#ffe0d9}
+#gear .rack button:nth-child(4n+6){grid-column:2}
+@media(max-width:360px){dialog:not(#book) button{font-size:12px;padding:0 5px}}
+
+</style></head>
+  <body>
+    <main>
+      <header>
+        <div id="logo"></div>
+        <div>
+          <h1>binini的森林</h1>
+          <span id="age"></span>
+        </div>
+        <i></i><button id="audioBtn" aria-label="音效"></button
+        ><button id="album" aria-label="成长图鉴"></button
+        ><button id="config" aria-label="设置和存档"></button>
+      </header>
+      <section id="stats"></section>
+      <section id="room">
+        <div id="sky" aria-hidden="true">
+          <div id="stars"></div>
+          <div id="orb"></div>
+          <div id="flurries"></div>
+        </div>
+        <div id="thought" aria-live="polite"></div>
+        <div id="shadow"></div>
+        <button id="pet" aria-label="抚摸 binini">
+          <div id="portrait"></div>
+          <div id="snack">
+            <svg viewBox="0 0 40 40">
+              <g stroke="#3d3865" stroke-width="2.5">
+                <circle cx="20" cy="23" r="14" fill="#7265c9" />
+                <path
+                  fill="#58529c"
+                  d="M12 13l6 1 3-5 2 5 6-1-4 5 2 4-7-2-5 2 1-5z"
+                />
+                <path fill="#91ce68" d="M21 10Q23 0 36 4Q32 14 21 10Z" />
+                <path stroke="#c3ceff" stroke-linecap="round" d="M11 24l2 4" />
+              </g>
+            </svg>
+          </div>
+        </button>
+        <button id="note" hidden>
+          binini 离家出走了……<br />桌上留着纸条：“我想静一静。”<br /><b
+            >接它回家</b
+          >
+        </button>
+      </section>
+      <footer>
+        <div class="line">
+          <strong>照顾 binini</strong
+          ><svg
+            id="clock"
+            role="img"
+            aria-label="半小时转一圈"
+            viewBox="0 0 48 48"
+            stroke="#653e38"
+            stroke-width="3"
+            stroke-linecap="round"
+          >
+            <path fill="#fc9887" d="M5 18Q0 0 19 6ZM29 6Q48 0 43 18Z" />
+            <path d="M14 37l-4 7m24-7 4 7" />
+            <circle cx="24" cy="25" r="18" fill="#ffcb6b" />
+            <circle cx="24" cy="25" r="14" fill="#fffdf3" stroke="none" />
+            <path d="M24 14v1m0 20v1m-11-11h1m20 0h1" />
+            <path id="hand" stroke="#d95460" d="M24 25V16" />
+            <circle cx="24" cy="25" r="1.5" />
+          </svg>
+        </div>
+        <nav></nav>
+      </footer>
+      <button id="update" hidden>查看更新</button>
+      <dialog>
+        <div class="line">
+          <strong>森林设置</strong><button id="closeBtn">关闭</button>
+        </div>
+        <p>
+          现实 8 小时算一天，第 4 天进入少年期，第 8
+          天成年。每半小时结算，离线也会补算。饱腹、心情、清洁太低会影响健康。
+        </p>
+        <p>
+          晚上 8 点至早上 7 点可以睡觉，睡着后暂停消耗。每次吃药立即恢复 12
+          点健康，未满时可以连续吃药。抚摸不改变数值。
+        </p>
+        <div class="line">
+          <button id="backup">导出存档</button
+          ><button id="importBtn">导入存档</button
+          ><button id="full">全屏</button>
+        </div>
+        <div class="forest-tools">
+<p>普通存档可与网页版互通，不含更新包。</p>
+<section><strong>完整备份</strong>
+<p>包含养成进度、穿戴和全部更新包。</p>
+<div class="pair"><button id="complete">导出完整备份</button><button id="restoreFull">导入完整备份</button></div>
+<input hidden type="file" accept=".json,application/json" id="restoreFile"></section>
+<section class="grove">
+<div class="line"><strong>森林更新包</strong><small id="packCount"></small></div>
+<div id="packList"></div>
+<button id="addPack">＋ 导入更新包</button>
+<input hidden type="file" accept=".json,application/json" id="packFile">
+</section>
+<section><div class="line"><strong>自动检查更新</strong><button id="checkNow">立即检查</button></div>
+<p id="checkStatus" role="status">打开时联网检查，无需上传存档。</p>
+<button hidden id="getNew">下载新版 forest.html</button>
+<a hidden id="visit" rel="noopener noreferrer" target="_blank">打开网页版 ↗</a></section>
+</div>
+
+<button id="recover" disabled>恢复上次备份</button
+        ><input type="file" id="file" accept=".json,application/json" hidden />
+        <p id="storage" role="status">
+          自动保存在当前浏览器。换设备或清除数据前，请导出存档。
+        </p>
+      </dialog>
+      <dialog id="book" aria-labelledby="albumName">
+        <div class="line">
+          <strong id="albumName">成长图鉴</strong
+          ><button id="done">关闭</button>
+        </div>
+        <div id="gallery">
+          <button class="agePick">
+            <div class="mini"></div>
+            <b>宝宝</b><small></small></button
+          ><button class="agePick">
+            <div class="mini"></div>
+            <b>少年</b><small></small></button
+          ><button class="agePick">
+            <div class="mini"></div>
+            <b>成年</b><small></small>
+          </button>
+        </div>
+        <p id="hint"></p>
+        <strong id="gearTitle">道具栏</strong>
+        <div id="gear"></div>
+        <div id="confirmGear"><button id="apply">应用搭配</button></div>
+      </dialog>
+    </main>
+    <script>
+(()=>{
+"use strict";
+const shapes = {
+  logo: '<path fill="#ebaf79" d="M5 16C-2 4 10 1 15 8Q20 6 25 8C32 0 41 9 35 16Q46 37 20 36T5 16Z"/><path stroke="none" fill="#fff7d9" d="M6 29Q20 14 34 29Q20 40 6 29"/><path d="M14 20v2m12-2v2m-10 5q2 2 4 0 2 2 4 0M17 11l3 3"/><path stroke="#f68b79" stroke-width="4" d="M8 26h2m20 0h2"/>',
+  audioBtn:
+    '<path fill="#ffcb72" d="M4 14h7l10-8v28l-10-8H4Z"/><path d="M27 13q6 7 0 14m5-19q10 12 0 24"/>',
+  mute: '<path fill="#ffcb72" d="M4 14h7l10-8v28l-10-8H4Z"/><path d="M27 16l9 9m0-9-9 9"/>',
+  album:
+    '<path fill="#a4d5ba" d="M2 8Q10 5 20 10Q30 5 38 8V34Q28 31 20 36Q10 31 2 34Z"/><path fill="#fff3ca" d="M6 4Q14 3 20 8Q26 3 34 4V29Q26 28 20 33Q14 28 6 29Z"/><path d="M20 8V33M25 13h5m-5 6h4"/><path fill="#ec94a1" stroke-width="1.7" d="M13 23Q3 13 13 15Q22 13 13 23Z"/>',
+  config:
+    '<path fill="#c2dfa9" d="M16 3h8l1 5 4 2 5-1 4 7-4 4 4 4-4 7-5-1-4 2-1 5h-8l-1-5-4-2-5 1-4-7 4-4-4-4 4-7 5 1 4-2Z"/><circle cx="20" cy="20" r="6" fill="white"/>',
+  feed: '<g stroke="#3d3865" stroke-width="2.5"><circle cx="20" cy="23" r="14" fill="#7265c9"/><path fill="#58529c" d="M12 13l6 1 3-5 2 5 6-1-4 5 2 4-7-2-5 2 1-5z"/><path fill="#91ce68" d="M21 10Q23 0 36 4Q32 14 21 10Z"/><path stroke="#c3ceff" stroke-linecap="round" d="M11 24l2 4"/></g>',
+  mood: '<path fill="#ff8994" d="M20 36C-13 15 9-4 20 11C31-4 53 15 20 36Z"/><path stroke="white" d="M9 16q0-4 4-4"/>',
+  play: '<circle fill="#fff6d2" cx="20" cy="20" r="17"/><path fill="#ff8f88" d="M20 19Q13 7 5 13Q14-2 30 6Q21 7 20 19M20 19Q34 30 36 15Q40 34 21 37Q29 30 20 19"/><path fill="#7bcbe4" d="M20 19Q9 32 17 37Q5 34 3 21Q10 26 20 19"/><circle fill="#ffe080" cx="20" cy="19" r="4"/>',
+  bath: '<path fill="white" d="M8 24Q0 12 13 14Q19 1 26 15Q37 11 32 24Z"/><path fill="#82d5ef" d="M4 21h32l-4 10q-1 4-12 4T8 31Z"/><rect x="2" y="18" width="36" height="6" rx="3" fill="#c6f6ff"/><circle cx="32" cy="6" r="3" fill="#b4edff"/>',
+  clean:
+    '<g fill="#97e0ff"><circle cx="15" cy="24" r="12"/><circle cx="29" cy="10" r="7"/><circle cx="33" cy="29" r="4"/></g><path stroke="white" d="M9 23q0-4 4-5"/>',
+  hp: '<path fill="#ff897c" d="M13 4h14v9h9v14h-9v9H13v-9H4V13h9Z"/>',
+  sleep:
+    '<path fill="#ffda74" d="M21 3Q9 27 36 24C28 46 1 37 4 18Q6 5 21 3Z"/><path fill="#fff2ae" d="M30 4l2 5 6 2-6 2-2 5-2-5-5-2 5-2Z"/>',
+  med: '<g transform="rotate(39 20 20)"><rect x="11" y="2" width="18" height="36" rx="9" fill="white"/><path fill="#ff8e90" d="M11 20V11a9 9 0 0 1 18 0v9z"/><path stroke="white" d="M16 10v4"/></g>',
+  pet: '<g fill="#fff4dd"><ellipse cx="8" cy="16" rx="4.5" ry="6"/><ellipse cx="19" cy="10" rx="5" ry="6"/><ellipse cx="31" cy="15" rx="5" ry="6"/><path d="M9 26Q20 10 31 26Q38 39 20 35Q2 39 9 26Z"/></g><path stroke="none" fill="#ff919f" d="M20 32Q9 24 20 25Q31 24 20 32"/>',
+};
+function icon(k) {
+  return (
+    '<svg aria-hidden="true" viewBox="0 0 40 40" stroke="#643e33" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" fill="none">' +
+    shapes[k] +
+    "</svg>"
+  );
+}
+
+// 发布更新时同步修改根目录 version.json。
+const build = 8;
+
+const STEP = 1800000,
+  DAY = 16 * STEP,
+  clamp = (x) => Math.max(0, Math.min(100, x));
+const needs = {
+  hp: [35, "虚弱"],
+  mood: [22, "生气"],
+  food: [22, "饿肚子"],
+  clean: [22, "脏兮兮"],
+};
+
+const DOSE = 12;
+
+const slots = [
+  ["none", "blue", "red", "tie"],
+  ["none", "wind"],
+  ["none", "leaf", "santa"],
+];
+const defaults = [
+  ["blue", "none", "none"],
+  ["tie", "wind", "none"],
+  ["none", "none", "leaf"],
+];
+function wardrobe(data) {
+  return defaults.map((set, i) =>
+    set.map((v, j) => (slots[j].includes(data?.[i]?.[j]) ? data[i][j] : v)),
+  );
+}
+const namesByItem = {
+  blue: "蓝莓围兜",
+  red: "草莓围兜",
+  tie: "薄荷领带",
+  wind: "小风车",
+  leaf: "四叶草",
+  santa: "圣诞帽",
+  none: "不佩戴",
+};
+const views = {
+  blue: "46 161 108 71",
+  red: "46 161 108 71",
+  tie: "45 154 140 62",
+  wind: "147 103 94 110",
+  leaf: "111 15 64 64",
+  santa: "42 -42 127 100",
+};
+
+const names = ["宝宝", "少年", "成年"],
+  groups = {
+    开心: [
+      "开心",
+      "最喜欢你了！|抱抱！要举高高～|我有一颗蓝莓，你有一颗。",
+      "最喜欢你了！|今天跑赢了自己的影子！|偷偷留了颗蓝莓给你。",
+      "最喜欢你了！|今天的风里有蓝莓香。|你一来，森林就热闹了。",
+    ],
+    悠闲: [
+      "悠闲",
+      "云云，软软的。|小草挠我脚心啦～",
+      "那朵云好像蓝莓派！|要去森林里探险吗？",
+      "想在树荫下坐一会儿。|来，一起看天空吧。",
+    ],
+    feed: [
+      "喂食",
+      "蓝莓！啊呜～|两边脸颊都要装满！",
+      "这颗好甜！|猜猜哪边藏了蓝莓？|每天都有蓝莓吃！",
+      "还是最爱蓝莓。|慢慢嚼，甜味会久一点。",
+    ],
+    full: [
+      "吃撑了",
+      "肚肚圆啦，放不下啦！",
+      "等一下，脸颊塞满了！|呜呜，好撑！",
+      "这颗留到晚点再吃吧。",
+    ],
+    play: [
+      "玩耍",
+      "跳跳！再来！|快接住我呀～",
+      "比比谁先跑到树下！|看我跳上小石头！",
+      "再陪你玩一会！|真开心呀！",
+    ],
+    bath: [
+      "洗澡",
+      "泡泡飞高高！|鼻尖痒痒的～",
+      "接住这颗大泡泡！|快看，泡泡里有彩虹。",
+      "洗掉一身草屑，舒服。|泡泡飘到树上去了。",
+    ],
+    wet: [
+      "洗太多次",
+      "毛毛都湿啦！",
+      "又洗？让我先甩甩水！",
+      "已经很干净了，不用洗啦。",
+    ],
+    pet: [
+      "抚摸",
+      "蹭蹭你的手心。|再摸摸我嘛～",
+      "嘿嘿，好痒呀！|耳朵也要摸～",
+      "嗯，就这样。|你的手暖暖的。|好舒服呀～",
+    ],
+    饿肚子: [
+      "饥饿",
+      "肚子咕噜叫，想吃蓝莓…",
+      "唔，蓝莓还有吗？",
+      "有点饿了，想吃几颗蓝莓。",
+    ],
+    脏兮兮: [
+      "需要洗澡",
+      "手手脏了…",
+      "糟糕，滚了一身泥！",
+      "该洗掉身上的灰了。",
+    ],
+    虚弱: [
+      "虚弱",
+      "没力气了，抱抱我…",
+      "好没力气…想吃药了。",
+      "有点不舒服，能帮我拿药吗？",
+    ],
+    生气: [
+      "生气",
+      "哼！背过身去。",
+      "我才没有偷偷等你呢！",
+      "我有点不高兴，陪我玩会吧。",
+    ],
+    出走中: ["出走", "我躲起来了…", "我想静一静。", "让我一个人散散步吧。"],
+    home: [
+      "回家",
+      "回来啦，抱紧紧。",
+      "还是和你在一起好玩。",
+      "走了一圈，还是想你了。",
+    ],
+    early: [
+      "白天哄睡",
+      "还不困，晚上再哄我嘛。",
+      "晚上再睡吧！",
+      "晚上再休息吧。",
+    ],
+    bed: [
+      "入睡",
+      "晚安安，梦里有蓝莓。",
+      "明天见，晚安！",
+      "晚安，你也早点睡。",
+    ],
+    熟睡中: ["睡梦", "呼噜…小蓝莓…", "唔…那里有蓝莓…", "呼…呼…"],
+    sleeping: [
+      "睡中互动",
+      "呼噜…",
+      "再睡一会儿…|zzz...",
+      "嘘…还在做梦呢…|梦到了…zzz...",
+    ],
+    wake: ["叫醒", "我醒啦！要抱抱～", "伸个懒腰！", "睡得真好，你也醒啦？"],
+    dose: [
+      "吃药",
+      "咕嘟，吃下去啦。",
+      "有点苦，但我吞下去啦！",
+      "药吃好了，休息一会儿。",
+    ],
+    healthy: [
+      "健康满格",
+      "我好好哒，不用药。",
+      "活蹦乱跳，不用吃药！",
+      "身体很好，今天不用药。",
+    ],
+  };
+
+const snowWords = [
+  "下雪啦！",
+  "好想堆一个大大的雪人！",
+  "我们一起去打雪仗吧？",
+];
+const salutations = ["早上好呀～", "中午好呀～", "晚上好呀～"];
+
+const SAVE_VERSION = 2;
+function fresh(t) {
+  return {
+    version: SAVE_VERSION,
+    birth: t,
+    last: t,
+    food: 76,
+    mood: 88,
+    clean: 82,
+    hp: 96,
+    reminders: [],
+    sleep: 0,
+    away: false,
+    sound: true,
+    snow: 0,
+    form: 2,
+    outfits: wardrobe(),
+  };
+}
+
+const daysAt = (s, t) => Math.floor((t - s.birth) / DAY) + 1;
+const stageAt = (s, t) =>
+  daysAt(s, t) < 4 ? 0 : daysAt(s, t) < 8 ? 1 : 2;
+function equip(s, t, form, gear) {
+  const stage = stageAt(s, t);
+  if (
+    (stage !== 2 && form !== stage) ||
+    ![0, 1, 2].includes(form) ||
+    !Array.isArray(gear) ||
+    gear.length !== 3 ||
+    !slots.every((options, j) => options.includes(gear[j]))
+  )
+    return false;
+  // 未成年只保存当前搭配，避免成年当天仍停在少年外形。
+  if (stage === 2) s.form = form;
+  s.outfits[form] = [...gear];
+  return true;
+}
+function appearance(s, t) {
+  let age = t - s.birth;
+  return age < 3 * DAY ? 0 : age < 7 * DAY ? 1 : s.form;
+}
+
+function dayFraction(s, t) {
+  return ((((t - s.birth) % DAY) + DAY) % DAY) / DAY;
+}
+function forestPhase(s, t) {
+  const u = dayFraction(s, t);
+  return u < 0.125 ? "dawn" : u < 0.5 ? "day" : u < 0.625 ? "dusk" : "moon";
+}
+function greeting(s, t) {
+  const phase = forestPhase(s, t),
+    hour = new Date(t).getHours();
+  if (s.away || s.sleep) return "";
+  if (phase === "day") {
+    if (hour >= 5 && hour < 11) return "早上好呀～";
+    if (hour >= 11 && hour < 14) return "中午好呀～";
+  }
+  return phase === "moon" && hour >= 18 ? "晚上好呀～" : "";
+}
+// The same save and settlement time always yield the same roll across tabs and offline catch-up.
+function weatherRoll(birth, boundary) {
+  let n =
+    (birth ^ Math.imul(Math.floor((boundary - birth) / STEP), 0x9e3779b1)) >>>
+    0;
+  n = Math.imul(n ^ (n >>> 16), 0x7feb352d);
+  n = Math.imul(n ^ (n >>> 15), 0x846ca68b);
+  return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
+}
+// 1 is the first, guaranteed half-hour. 2 is the second or any later period.
+function nextSnow(snow, roll) {
+  return snow === 1
+    ? 2
+    : snow === 2
+      ? roll < 0.6
+        ? 2
+        : 0
+      : roll < 0.12
+        ? 1
+        : 0;
+}
+
+function trackNeeds(s, before) {
+  s.reminders = Object.keys(needs).filter(
+    (k) =>
+      s[k] <= needs[k][0] &&
+      (s[k] < before[k] || (s[k] === before[k] && s.reminders.includes(k))),
+  );
+}
+function takeReminder(s) {
+  if (s.sleep || s.away || !s.reminders.length) return "";
+  return needs[s.reminders.shift()][1];
+}
+function state(s) {
+  return s.away
+    ? "出走中"
+    : s.sleep
+      ? "熟睡中"
+      : needs[Object.keys(needs).find((k) => s[k] <= needs[k][0])]?.[1] ||
+        (s.mood >= 75 ? "开心" : "悠闲");
+}
+function judge(s) {
+  for (let k of ["food", "mood", "clean", "hp"]) s[k] = clamp(s[k]);
+  if (!s.sleep && (s.mood === 0 || (s.food === 0 && s.clean === 0)))
+    s.away = true;
+}
+
+function advance(s, t) {
+  while (t - s.last >= STEP) {
+    const before = { ...s };
+    s.last += STEP;
+    s.snow = nextSnow(s.snow, weatherRoll(s.birth, s.last));
+    if (s.sleep && s.last > s.sleep) s.sleep = 0;
+    if (!s.away && !s.sleep) {
+      s.food -= 3;
+      s.clean -= 2;
+      s.mood -= s.food <= 20 || s.clean <= 20 ? 5 : 2;
+      s.hp +=
+        Math.min(s.food, s.clean, s.mood) <= 10
+          ? -8
+          : Math.min(s.food, s.clean, s.mood) <= 25
+            ? -4
+            : Math.min(s.food, s.clean, s.mood) >= 60
+              ? 1
+              : 0;
+    } else if (s.away) s.hp -= 5;
+    judge(s);
+    trackNeeds(s, before);
+  }
+  if (s.sleep && t >= s.sleep) s.sleep = 0;
+}
+
+function act(s, a, t) {
+  advance(s, t);
+  const before = { ...s };
+  const reply = perform(s, a, t);
+  trackNeeds(s, before);
+  return reply;
+}
+function perform(s, a, t) {
+  if (a === "home" && s.away) {
+    s.away = false;
+    s.food = Math.max(12, s.food);
+    s.mood = 28;
+    return "home";
+  }
+  if (s.away) return "出走中";
+  if (a === "med") {
+    if (s.hp === 100) return "healthy";
+    s.hp = clamp(s.hp + DOSE);
+    return "dose";
+  }
+  if (a === "pet") return s.sleep ? "熟睡中" : "pet";
+  if (s.sleep) {
+    if (a !== "sleep") return "sleeping";
+    s.sleep = 0;
+    return "wake";
+  }
+  if (a === "sleep") {
+    const d = new Date(t);
+    if (d.getHours() >= 7 && d.getHours() < 20) return "early";
+    if (d.getHours() >= 20) d.setDate(d.getDate() + 1);
+    s.sleep = d.setHours(7, 0, 0, 0);
+    return "bed";
+  }
+  let response = a;
+  if (a === "feed") {
+    if (s.food >= 96) {
+      s.mood -= 4;
+      s.hp -= 3;
+      response = "full";
+    } else {
+      s.food += 8;
+      s.mood += 1;
+      s.clean -= 1;
+    }
+  }
+  if (a === "play") {
+    s.food -= 4;
+    s.clean -= 3;
+    s.mood += s.food <= 10 ? -5 : 7;
+    if (s.food <= 10) s.hp -= 4;
+  }
+  if (a === "bath") {
+    if (s.clean >= 96) {
+      s.mood -= 4;
+      response = "wet";
+    } else {
+      s.clean += 9;
+      s.mood += 1;
+    }
+  }
+  judge(s);
+  return s.away ? "出走中" : response;
+}
+
+
+// 纯状态模块。持久化和 UI 均通过订阅接入。
+function freeze(s) {
+  s.outfits.forEach(Object.freeze);
+  Object.freeze(s.outfits);
+  Object.freeze(s.reminders);
+  return Object.freeze(s);
+}
+function createStore(initial) {
+  let state = freeze(structuredClone(initial));
+  const listeners = new Set();
+  function dispatch(type, payload, now = Date.now()) {
+    const previous = state;
+    let next = structuredClone(state),
+      result;
+    switch (type) {
+      case "tick":
+        advance(next, now);
+        if (next.last === state.last && next.sleep === state.sleep)
+          return false;
+        break;
+      case "action":
+        result = act(next, payload, now);
+        break;
+      case "sound":
+        next.sound = !next.sound;
+        break;
+      case "equip":
+        result = equip(next, now, payload.form, payload.gear);
+        if (!result) return false;
+        break;
+      case "notice":
+        result = takeReminder(next);
+        if (!result) return "";
+        break;
+      case "replace":
+        next = structuredClone(payload);
+        break;
+      default:
+        throw Error("未知事件 " + type);
+    }
+    state = freeze(next);
+    for (const fn of listeners) fn(state, { type, payload, previous, result });
+    return result ?? true;
+  }
+  return {
+    getState: () => state,
+    dispatch,
+    subscribe(fn) {
+      listeners.add(fn);
+      return () => listeners.delete(fn);
+    },
+  };
+}
+
+
+// 每一步只负责一个版本。新增字段时在这里追加升级函数，并同步更新 fresh 和校验。
+const migrations = {
+  1(x) {
+    const pending = x.med === true;
+    if (pending) x.hp = clamp(x.hp + DOSE);
+    delete x.med;
+    x.reminders = Object.keys(needs).filter(
+      (k) =>
+        x[k] <= needs[k][0] &&
+        !(pending && k === "hp") &&
+        (!Array.isArray(x.reminders) || x.reminders.includes(k)),
+    );
+    return {
+      ...x,
+      version: 2,
+      snow: x.snow ?? 0,
+      form: x.form ?? 2,
+      outfits: x.outfits ?? wardrobe(),
+    };
+  },
+};
+function invalid() {
+  throw Error("存档格式或时间有误，原数据已保留。");
+}
+function migrate(raw, t = Date.now()) {
+  let x;
+  try {
+    x = JSON.parse(raw);
+  } catch {
+    invalid();
+  }
+  if (x?.version > SAVE_VERSION)
+    throw Error("存档来自更新版本，请先更新游戏。");
+  if (
+    !Number.isInteger(x?.version) ||
+    x.version < 1 ||
+    !["food", "mood", "clean", "hp"].every(
+      (k) => Number.isInteger(x[k]) && clamp(x[k]) === x[k],
+    ) ||
+    !["away", "sound"].every((k) => typeof x[k] === "boolean") ||
+    !["birth", "last", "sleep"].every(
+      (k) => Number.isSafeInteger(x[k]) && x[k] >= 0,
+    ) ||
+    x.birth < 1600000000000 ||
+    x.last < x.birth ||
+    x.last > t + 60000 ||
+    x.sleep > t + DAY * 2
+  )
+    invalid();
+  while (x.version < SAVE_VERSION) {
+    const v = x.version;
+    if (!migrations[v]) invalid();
+    x = migrations[v](x);
+    if (x.version !== v + 1) invalid();
+  }
+  if (
+    ![0, 1, 2].includes(x.snow) ||
+    ![0, 1, 2].includes(x.form) ||
+    JSON.stringify(x.outfits) !== JSON.stringify(wardrobe(x.outfits)) ||
+    !Array.isArray(x.reminders) ||
+    new Set(x.reminders).size !== x.reminders.length ||
+    !x.reminders.every(
+      (k) =>
+        typeof k === "string" && Object.hasOwn(needs, k) && x[k] <= needs[k][0],
+    )
+  )
+    invalid();
+  return Object.fromEntries(Object.keys(fresh(t)).map((k) => [k, x[k]]));
+}
+
+let ctx;
+function mute() {
+  if (ctx) {
+    ctx.close();
+    ctx = null;
+  }
+}
+function playSound(a, enabled) {
+  if (!enabled || document.hidden) return;
+  try {
+    ctx ??= new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === "suspended") ctx.resume();
+    const start = ctx.currentTime;
+    function note(freq, dt, len, volume = 0.046, end = freq, rise = 0.02) {
+      let o = ctx.createOscillator(),
+        g = ctx.createGain(),
+        t = start + dt;
+      o.frequency.setValueAtTime(freq, t);
+      o.frequency.exponentialRampToValueAtTime(end, t + len * 0.8);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(volume, t + rise);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      o.connect(g).connect(ctx.destination);
+      o.start(t);
+      o.stop(t + len + 0.01);
+    }
+    function pop(t, f) {
+      note(f, t, 0.165, 0.054, f * 2.15, 0.032);
+      note(f * 2, t + 0.03, 0.125, 0.01, f * 3);
+    }
+    if (a === "pet") {
+      const f = 456 + Math.random() * 42;
+      note(f, 0, 0.26, 0.052, f * 1.48, 0.042);
+      if (Math.random() < 0.32)
+        note(f * 1.14, 0.15, 0.18, 0.022, f * 1.56, 0.03);
+    } else if (a === "bath") {
+      let buf = ctx.createBuffer(
+          1,
+          Math.ceil(ctx.sampleRate * 1.75),
+          ctx.sampleRate,
+        ),
+        d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++)
+        d[i] = (Math.random() * 2 - 1) * (0.75 + 0.25 * Math.sin(i / 1800));
+      let src = ctx.createBufferSource(),
+        filter = ctx.createBiquadFilter(),
+        g = ctx.createGain();
+      src.buffer = buf;
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(600, start);
+      filter.frequency.linearRampToValueAtTime(2400, start + 0.48);
+      filter.frequency.linearRampToValueAtTime(520, start + 1.7);
+      g.gain.setValueAtTime(0, start);
+      g.gain.linearRampToValueAtTime(0.12, start + 0.2);
+      g.gain.exponentialRampToValueAtTime(0.001, start + 1.7);
+      src.connect(filter).connect(g).connect(ctx.destination);
+      src.start();
+      for (let i = 0; i < 9; i++)
+        pop(0.12 + i * 0.16, 220 + Math.random() * 360);
+    } else if (a === "sleep") {
+      [392, 329.63, 293.66, 261.63, 196].forEach((f, i) =>
+        note(f, i * 0.48, 2.15, 0.033, f, 0.2),
+      );
+    } else if (a === "play") {
+      [523, 659, 784, 1047, 880, 1047].forEach((f, i) =>
+        note(f, i * 0.105, 0.24, 0.063, f * 1.05),
+      );
+    } else if (a === "feed") {
+      [350, 440, 550].forEach((f, i) =>
+        note(f, i * 0.14, 0.15, 0.07, f * 0.55),
+      );
+    } else {
+      note(494, 0, 0.29);
+      note(622, 0.11, 0.35);
+    }
+  } catch {}
+}
+
+const baseArt = [],
+  items = {};
+const images={"backgrounds/forest":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" preserveAspectRatio=\"none\" shape-rendering=\"crispEdges\">\n<defs>\n<g id=\"cloud\" fill=\"#fff\"><path d=\"M0 18h14V8h16V0h32v10h17v8h13v11H0z\"/><path fill=\"#bbecff\" d=\"M0 25h92v5H0z\"/></g>\n\n\n<g id=\"flower\"><path fill=\"#529f49\" d=\"M-2 0v-16h4V0zM2-9h7v4H2z\"/><path fill=\"currentColor\" d=\"M-4-27h8v6h6v8H4v5h-8v-5h-6v-8h6z\"/><path fill=\"#ffb32d\" d=\"M-4-21h8v8h-8z\"/></g>\n</defs>\n<g opacity=\".76\"><use href=\"#cloud\" x=\"10\" y=\"99\"/><use href=\"#cloud\" x=\"307\" y=\"81\"/><use href=\"#cloud\" transform=\"translate(218 137) scale(.66)\"/></g>\n<g id=\"valley\">\n<path fill=\"#80b9c8\" d=\"M0 190h53v-19h35v-18h33v19h19v18h32v18h54v-18h29v-25h19v-16h42v19h24v21h60v100H0Z\"/>\n<path fill=\"#bde3d8\" d=\"M88 153h33v19h19v8h-31v-12H88zm186-4h42v19h24v11h-40v-11h-26z\"/>\n<path fill=\"#5aa68a\" d=\"M0 181h48v13h57v18h48v11h72v-15h20v-10h51v-12h104v83H0Z\"/>\n<path fill=\"#79cde1\" d=\"M0 225h400v53H0z\"/><path fill=\"#bbf1eb\" d=\"M95 236h45v4H95zm137 7h41v3h-41zm68-13h30v3h-30z\"/>\n<path fill=\"#87c75c\" d=\"M0 221h78v15h35v15h172v-13h42v-18h73v180H0Z\"/>\n<g transform=\"translate(84 239) scale(.47)\"><path fill=\"#855638\" d=\"M-11 0v-98h25V0z\"/><path fill=\"#b67b49\" d=\"M-11 0v-98H3V0z\"/><path fill=\"#d89b58\" d=\"M-8-39h4v19h-4zm6-21h4v13h-4z\"/>\n<path fill=\"#34785d\" d=\"M-68-60v-53h13v-38h24v-24h60v24h19v38h15v51H30v12h-52v-10z\"/>\n<path fill=\"#5cad59\" d=\"M-68-75v-38h13v-38h24v-24h60v24h19v38h15v24H22v16H-9v-10h-25v8z\"/>\n<path fill=\"#91cf56\" d=\"M-68-96v-17h13v-38h24v-24h60v24H10v29h-29v21h-24v5z\"/>\n<path fill=\"#c9e56a\" d=\"M-55-139v-12h24v-24h60v8h-48v16h-12v12zm-13 26h13v9h-13z\"/>\n<path fill=\"#b0dd62\" d=\"M1-94h10v9H1zm-38-34h8v9h-8zm55-13h10v8H18zm16 28h11v9H34z\"/><g class=\"winter\">\n<path fill=\"#cedff2\" d=\"M-34-174v-6h65v32H11v-7H-9v8h-25zM-58-153h34v23h-13v-5h-21zM19-154h31v20H37v8H19zM-70-117h45v20h-14v6h-18v-7h-13zM-12-125h35v7h42v21H43v-6H18v9H4v-7h-16z\"/>\n<path fill=\"#fff\" d=\"M-34-178h9v-7h43v5h13v18H10v-5h-17v8h-27zM-58-155h30v-5h11v17h-29v3h-12zM17-155h33v14H33v5H17zM-70-119h14v-6h27v16h-15v7h-14v-6h-12zM-12-129h34v8h43v14H50v-5H15v8H4v-6h-16z\"/>\n<path fill=\"#dff2ff\" d=\"M-44-89h8v11h-8zM19-101h6v16h-6zM40-96h7v8h-7z\"/></g></g><g transform=\"translate(327 246) scale(.64)\"><path fill=\"#855638\" d=\"M-11 0v-98h25V0z\"/><path fill=\"#b67b49\" d=\"M-11 0v-98H3V0z\"/><path fill=\"#d89b58\" d=\"M-8-39h4v19h-4zm6-21h4v13h-4z\"/>\n<path fill=\"#34785d\" d=\"M-68-60v-53h13v-38h24v-24h60v24h19v38h15v51H30v12h-52v-10z\"/>\n<path fill=\"#5cad59\" d=\"M-68-75v-38h13v-38h24v-24h60v24h19v38h15v24H22v16H-9v-10h-25v8z\"/>\n<path fill=\"#91cf56\" d=\"M-68-96v-17h13v-38h24v-24h60v24H10v29h-29v21h-24v5z\"/>\n<path fill=\"#c9e56a\" d=\"M-55-139v-12h24v-24h60v8h-48v16h-12v12zm-13 26h13v9h-13z\"/>\n<path fill=\"#b0dd62\" d=\"M1-94h10v9H1zm-38-34h8v9h-8zm55-13h10v8H18zm16 28h11v9H34z\"/><g class=\"winter\">\n<path fill=\"#cedff2\" d=\"M-34-174v-6h65v32H11v-7H-9v8h-25zM-58-153h34v23h-13v-5h-21zM19-154h31v20H37v8H19zM-70-117h45v20h-14v6h-18v-7h-13zM-12-125h35v7h42v21H43v-6H18v9H4v-7h-16z\"/>\n<path fill=\"#fff\" d=\"M-34-178h9v-7h43v5h13v18H10v-5h-17v8h-27zM-58-155h30v-5h11v17h-29v3h-12zM17-155h33v14H33v5H17zM-70-119h14v-6h27v16h-15v7h-14v-6h-12zM-12-129h34v8h43v14H50v-5H15v8H4v-6h-16z\"/>\n<path fill=\"#dff2ff\" d=\"M-44-89h8v11h-8zM19-101h6v16h-6zM40-96h7v8h-7z\"/></g></g>\n<path fill=\"#a67553\" d=\"M0 257h116v19h171v-17h113v51H0z\"/><path fill=\"#bf8b5c\" d=\"M7 270h24v12H7zm57 9h15v10H64zm252-5h21v14h-21zm41 5h15v15h-15z\"/>\n<path fill=\"#6cb44d\" d=\"M0 249h117v21h-15v8H81v-9H39v7H17v-8H0zm286 0h114v22h-27v7h-12v-10h-35v5h-23v-7h-17z\"/>\n<path fill=\"#b3dc65\" d=\"M0 249h117v9H0zm286 0h114v9H286zM0 294h78v-15h221v12h101v109H0Z\"/>\n<path fill=\"#9acd54\" d=\"M0 316h71v-11h58v9h-17v18H75v15H0zm266 8h42v-16h92v46H295v-14h-29zM0 370h111v-12h61v15h75v-12h82v13h71v26H0Z\"/>\n<g transform=\"translate(17 252) scale(1.02)\"><path fill=\"#855638\" d=\"M-11 0v-98h25V0z\"/><path fill=\"#b67b49\" d=\"M-11 0v-98H3V0z\"/><path fill=\"#d89b58\" d=\"M-8-39h4v19h-4zm6-21h4v13h-4z\"/>\n<path fill=\"#34785d\" d=\"M-68-60v-53h13v-38h24v-24h60v24h19v38h15v51H30v12h-52v-10z\"/>\n<path fill=\"#5cad59\" d=\"M-68-75v-38h13v-38h24v-24h60v24h19v38h15v24H22v16H-9v-10h-25v8z\"/>\n<path fill=\"#91cf56\" d=\"M-68-96v-17h13v-38h24v-24h60v24H10v29h-29v21h-24v5z\"/>\n<path fill=\"#c9e56a\" d=\"M-55-139v-12h24v-24h60v8h-48v16h-12v12zm-13 26h13v9h-13z\"/>\n<path fill=\"#b0dd62\" d=\"M1-94h10v9H1zm-38-34h8v9h-8zm55-13h10v8H18zm16 28h11v9H34z\"/><g class=\"winter\">\n<path fill=\"#cedff2\" d=\"M-34-174v-6h65v32H11v-7H-9v8h-25zM-58-153h34v23h-13v-5h-21zM19-154h31v20H37v8H19zM-70-117h45v20h-14v6h-18v-7h-13zM-12-125h35v7h42v21H43v-6H18v9H4v-7h-16z\"/>\n<path fill=\"#fff\" d=\"M-34-178h9v-7h43v5h13v18H10v-5h-17v8h-27zM-58-155h30v-5h11v17h-29v3h-12zM17-155h33v14H33v5H17zM-70-119h14v-6h27v16h-15v7h-14v-6h-12zM-12-129h34v8h43v14H50v-5H15v8H4v-6h-16z\"/>\n<path fill=\"#dff2ff\" d=\"M-44-89h8v11h-8zM19-101h6v16h-6zM40-96h7v8h-7z\"/></g></g><g transform=\"translate(390 253) scale(1.13)\"><path fill=\"#855638\" d=\"M-11 0v-98h25V0z\"/><path fill=\"#b67b49\" d=\"M-11 0v-98H3V0z\"/><path fill=\"#d89b58\" d=\"M-8-39h4v19h-4zm6-21h4v13h-4z\"/>\n<path fill=\"#34785d\" d=\"M-68-60v-53h13v-38h24v-24h60v24h19v38h15v51H30v12h-52v-10z\"/>\n<path fill=\"#5cad59\" d=\"M-68-75v-38h13v-38h24v-24h60v24h19v38h15v24H22v16H-9v-10h-25v8z\"/>\n<path fill=\"#91cf56\" d=\"M-68-96v-17h13v-38h24v-24h60v24H10v29h-29v21h-24v5z\"/>\n<path fill=\"#c9e56a\" d=\"M-55-139v-12h24v-24h60v8h-48v16h-12v12zm-13 26h13v9h-13z\"/>\n<path fill=\"#b0dd62\" d=\"M1-94h10v9H1zm-38-34h8v9h-8zm55-13h10v8H18zm16 28h11v9H34z\"/><g class=\"winter\">\n<path fill=\"#cedff2\" d=\"M-34-174v-6h65v32H11v-7H-9v8h-25zM-58-153h34v23h-13v-5h-21zM19-154h31v20H37v8H19zM-70-117h45v20h-14v6h-18v-7h-13zM-12-125h35v7h42v21H43v-6H18v9H4v-7h-16z\"/>\n<path fill=\"#fff\" d=\"M-34-178h9v-7h43v5h13v18H10v-5h-17v8h-27zM-58-155h30v-5h11v17h-29v3h-12zM17-155h33v14H33v5H17zM-70-119h14v-6h27v16h-15v7h-14v-6h-12zM-12-129h34v8h43v14H50v-5H15v8H4v-6h-16z\"/>\n<path fill=\"#dff2ff\" d=\"M-44-89h8v11h-8zM19-101h6v16h-6zM40-96h7v8h-7z\"/></g></g>\n<g transform=\"translate(38 257)\"><path fill=\"#255945\" d=\"M-47 0v-27h14v-15h21v-9H9v10h22v8h16V0z\"/><path fill=\"#489762\" d=\"M-47-12v-15h14v-15h21v-9H9v10h22v8h16v16H8v8H-8v-9h-22v6z\"/><path fill=\"#94cd53\" d=\"M-47-27h14v6h-14zm14-15h21v6h-21zm21-9H9v7h-21zM9-41h22v6H9z\"/>\n<g fill=\"#454891\" stroke=\"#303571\" stroke-width=\"2\"><circle cx=\"-22\" cy=\"-27\" r=\"7\"/><circle cx=\"-10\" cy=\"-18\" r=\"6\"/><circle cx=\"14\" cy=\"-28\" r=\"8\"/><circle cx=\"25\" cy=\"-18\" r=\"6\"/></g><path fill=\"#a6baff\" d=\"M-26-31h5v4h-5zm13 10h4v4h-4zm23-12h5v5h-5zm12 12h4v4h-4z\"/><g class=\"winter\"><path fill=\"#c6dcf4\" d=\"M-47-29h14v-16h19v-9h25v10h20v8h16v13H30v-5H10v-4h-24v-4h-15v15h-18Z\"/><path fill=\"white\" d=\"M-35-46h22v-9h25v9h18v11H11v-5H-5v6h-11v-7h-19zM29-38h13v4h7v7H29Z\"/></g></g><g transform=\"translate(376 260) scale(1.16)\"><path fill=\"#255945\" d=\"M-47 0v-27h14v-15h21v-9H9v10h22v8h16V0z\"/><path fill=\"#489762\" d=\"M-47-12v-15h14v-15h21v-9H9v10h22v8h16v16H8v8H-8v-9h-22v6z\"/><path fill=\"#94cd53\" d=\"M-47-27h14v6h-14zm14-15h21v6h-21zm21-9H9v7h-21zM9-41h22v6H9z\"/>\n<g fill=\"#454891\" stroke=\"#303571\" stroke-width=\"2\"><circle cx=\"-22\" cy=\"-27\" r=\"7\"/><circle cx=\"-10\" cy=\"-18\" r=\"6\"/><circle cx=\"14\" cy=\"-28\" r=\"8\"/><circle cx=\"25\" cy=\"-18\" r=\"6\"/></g><path fill=\"#a6baff\" d=\"M-26-31h5v4h-5zm13 10h4v4h-4zm23-12h5v5h-5zm12 12h4v4h-4z\"/><g class=\"winter\"><path fill=\"#c6dcf4\" d=\"M-47-29h14v-16h19v-9h25v10h20v8h16v13H30v-5H10v-4h-24v-4h-15v15h-18Z\"/><path fill=\"white\" d=\"M-35-46h22v-9h25v9h18v11H11v-5H-5v6h-11v-7h-19zM29-38h13v4h7v7H29Z\"/></g></g>\n<path stroke=\"#d5eb77\" stroke-width=\"6\" d=\"M119 295h30m119 1h18M61 354h26m16 19h32m104-17h19m34-51h24M182 383h37\"/>\n<use href=\"#flower\" x=\"78\" y=\"319\" color=\"#fff6e9\"/><use href=\"#flower\" x=\"311\" y=\"349\" color=\"#ff93a3\"/><use href=\"#flower\" x=\"342\" y=\"319\" color=\"#fffbd9\"/><use href=\"#flower\" x=\"102\" y=\"362\" color=\"#ff98ab\"/>\n<g transform=\"translate(12 405) scale(1.64)\"><path fill=\"#255945\" d=\"M-47 0v-27h14v-15h21v-9H9v10h22v8h16V0z\"/><path fill=\"#489762\" d=\"M-47-12v-15h14v-15h21v-9H9v10h22v8h16v16H8v8H-8v-9h-22v6z\"/><path fill=\"#94cd53\" d=\"M-47-27h14v6h-14zm14-15h21v6h-21zm21-9H9v7h-21zM9-41h22v6H9z\"/>\n<g fill=\"#454891\" stroke=\"#303571\" stroke-width=\"2\"><circle cx=\"-22\" cy=\"-27\" r=\"7\"/><circle cx=\"-10\" cy=\"-18\" r=\"6\"/><circle cx=\"14\" cy=\"-28\" r=\"8\"/><circle cx=\"25\" cy=\"-18\" r=\"6\"/></g><path fill=\"#a6baff\" d=\"M-26-31h5v4h-5zm13 10h4v4h-4zm23-12h5v5h-5zm12 12h4v4h-4z\"/><g class=\"winter\"><path fill=\"#c6dcf4\" d=\"M-47-29h14v-16h19v-9h25v10h20v8h16v13H30v-5H10v-4h-24v-4h-15v15h-18Z\"/><path fill=\"white\" d=\"M-35-46h22v-9h25v9h18v11H11v-5H-5v6h-11v-7h-19zM29-38h13v4h7v7H29Z\"/></g></g><g transform=\"translate(387 404) scale(1.42)\"><path fill=\"#255945\" d=\"M-47 0v-27h14v-15h21v-9H9v10h22v8h16V0z\"/><path fill=\"#489762\" d=\"M-47-12v-15h14v-15h21v-9H9v10h22v8h16v16H8v8H-8v-9h-22v6z\"/><path fill=\"#94cd53\" d=\"M-47-27h14v6h-14zm14-15h21v6h-21zm21-9H9v7h-21zM9-41h22v6H9z\"/>\n<g fill=\"#454891\" stroke=\"#303571\" stroke-width=\"2\"><circle cx=\"-22\" cy=\"-27\" r=\"7\"/><circle cx=\"-10\" cy=\"-18\" r=\"6\"/><circle cx=\"14\" cy=\"-28\" r=\"8\"/><circle cx=\"25\" cy=\"-18\" r=\"6\"/></g><path fill=\"#a6baff\" d=\"M-26-31h5v4h-5zm13 10h4v4h-4zm23-12h5v5h-5zm12 12h4v4h-4z\"/><g class=\"winter\"><path fill=\"#c6dcf4\" d=\"M-47-29h14v-16h19v-9h25v10h20v8h16v13H30v-5H10v-4h-24v-4h-15v15h-18Z\"/><path fill=\"white\" d=\"M-35-46h22v-9h25v9h18v11H11v-5H-5v6h-11v-7h-19zM29-38h13v4h7v7H29Z\"/></g></g>\n<g class=\"winter\">\n<g fill=\"#c0d9f0\"><path d=\"M96 373h38v4H96zM265 365h25v4h-25zM150 387h40v5h-40zM334 310h31v4h-31zM97 312h19v4H97z\"/></g>\n<path fill=\"#fff\" d=\"M82 354h24v5H82zM120 298h10v3h-10zM297 339h25v5h-25zM224 368h30v4h-30zM260 285h13v4h-13z\"/>\n<g fill=\"#8fafcf\" opacity=\".64\" transform=\"translate(280 391) rotate(27)\">\n<path d=\"M-3-2h7v5h-7zM7-10h6v4H7zM-3-19h7v5h-7zM7-27h6v4H7zM-3-36h7v5h-7z\"/>\n</g>\n<g id=\"littleSnowman\" transform=\"translate(60 316)\" shape-rendering=\"geometricPrecision\" stroke=\"#466487\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<ellipse cy=\"1\" rx=\"44\" ry=\"7\" fill=\"#abc8e7\" stroke=\"none\"/>\n<path d=\"M-21-24l-19-14m5 4-1-11M22-22l19-17m-8 5 1-10\" stroke=\"#815d50\" stroke-width=\"4\"/>\n<ellipse cy=\"-19\" rx=\"30\" ry=\"24\" fill=\"#cbe5fa\"/>\n<ellipse cx=\"-4\" cy=\"-23\" rx=\"25\" ry=\"19\" fill=\"#fff\" stroke=\"none\"/>\n<path fill=\"#ee5260\" stroke=\"#973b50\" d=\"M-17-43Q-34-36-32-13L-20-15-16-37Z\"/>\n<path fill=\"#ee5260\" stroke=\"#973b50\" d=\"M-20-47Q0-38 19-47L22-36Q6-29-21-36Z\"/>\n<path d=\"M-27-19l5-1M-6-35v-6m6 7v-7\" stroke=\"#ffc786\"/>\n<circle cy=\"-55\" r=\"23\" fill=\"#d6edff\"/>\n<ellipse cx=\"3\" cy=\"-58\" rx=\"19\" ry=\"20\" fill=\"#fff\" stroke=\"none\"/>\n<g fill=\"#354668\" stroke=\"none\"><circle cx=\"-6\" cy=\"-54\" r=\"2.7\"/><circle cx=\"12\" cy=\"-54\" r=\"2.7\"/><circle cy=\"-23\" r=\"3.1\"/><circle cy=\"-12\" r=\"3.1\"/></g>\n<path fill=\"#ff9437\" stroke=\"#cd6725\" stroke-width=\"1.6\" d=\"M2-51l12 3-12 3z\"/>\n<path stroke=\"#ffadab\" stroke-width=\"4\" d=\"M-14-48h4m24 0h3\"/>\n<g transform=\"translate(0 -66) rotate(-10)\">\n<path fill=\"#ed5665\" stroke=\"#983954\" d=\"M-19-1Q-20-24 0-24T20-1Z\"/>\n<path stroke=\"#ffabb1\" fill=\"none\" d=\"M-9-15l-2 9m11-10v10m9-10 2 9\"/>\n<rect x=\"-23\" y=\"-6\" width=\"46\" height=\"10\" rx=\"5\" fill=\"#fff9e8\"/>\n<circle cy=\"-25\" r=\"7\" fill=\"#fffaf0\"/>\n</g></g>\n<g fill=\"#fff\"><path d=\"M293 322h5v-5h3v5h5v3h-5v5h-3v-5h-5zM114 348h4v-4h3v4h4v3h-4v4h-3v-4h-4zM218 383h4v-4h3v4h4v3h-4v4h-3v-4h-4z\"/></g>\n</g>\n</g></svg>","character/0":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 254\" overflow=\"visible\" stroke=\"#341e1c\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"#e9ac76\">\n<defs><path id=\"head\" d=\"M18 111Q15 78 34 54C14 29 50 3 65 25Q69 30 69 37Q99 32 129 37C132 4 184 17 166 52Q186 79 182 110C211 153 162 175 101 175S-10 154 18 111Z\"/><clipPath id=\"mask\"><use href=\"#head\"/></clipPath></defs>\n<g id=\"body\" transform=\"translate(100 252) scale(0.92 0.82) translate(-100 -252)\"><path d=\"M52 156Q39 196 47 244Q52 254 87 250Q100 249 100 219Q99 251 114 251Q154 255 155 243Q160 191 146 156Z\"/>\n<path fill=\"#fffbea\" stroke=\"none\" d=\"M52 166H148Q151 220 100 220T52 166\"/>\n<path stroke=\"#dda575\" stroke-width=\"6\" fill=\"none\" d=\"M87 190q13-5 25-3l-23 21 25-3\"/>\n<g fill=\"#fffbea\"><path id=\"left\" d=\"M58 166C9 181 9 225 48 204L56 184\"/><path id=\"right\" d=\"M142 166C191 181 191 225 152 204L144 184\"/></g></g>\nCLOTH<g transform=\"translate(100 15) scale(1.045 1) translate(-100 0)\"><g id=\"face\"><use href=\"#head\" stroke=\"none\"/><g clip-path=\"url(#mask)\" stroke=\"none\"><ellipse cx=\"100\" cy=\"159\" rx=\"69\" ry=\"41\" fill=\"#fffbe6\"/><g fill=\"#f39783\"><circle cx=\"24\" cy=\"149\" r=\"36\"/><circle cx=\"176\" cy=\"149\" r=\"36\"/></g></g><use href=\"#head\" fill=\"none\"/>\n<path fill=\"none\" d=\"M79 61Q84 80 97 85M91 59Q101 65 116 65\"/>\n<g id=\"eyes\" fill=\"#24161a\" stroke=\"none\"><g id=\"eyeL\"><rect x=\"63\" y=\"112\" width=\"16\" height=\"21\" rx=\"5\"/><circle cx=\"69\" cy=\"118\" r=\"4\" fill=\"white\"/></g><g id=\"eyeR\"><rect x=\"121\" y=\"112\" width=\"16\" height=\"21\" rx=\"5\"/><circle cx=\"127\" cy=\"118\" r=\"4\" fill=\"white\"/></g></g>\n<g fill=\"none\" stroke-width=\"5\"><path id=\"happyL\" d=\"M63 125Q71 111 79 123\"/><path id=\"happyR\" d=\"M121 123Q129 111 137 125\"/><path id=\"closed\" d=\"M63 121q8 7 16 0m42 0q8 7 16 0\"/><path id=\"brow\" d=\"M60 102l18 8m44 0 18-8\"/>\n<ellipse cx=\"100\" cy=\"133\" rx=\"6.5\" ry=\"4.8\" fill=\"#f18d7e\" stroke=\"none\"/>\n<path id=\"tongue\" fill=\"#ff94a5\" d=\"M90 147Q100 171 110 147L100 143Z\"/>\n<path id=\"smile\" d=\"M84 143Q89 151 100 144Q111 151 116 143\"/>\n<path id=\"sad\" d=\"M92 151q8-8 16 0\"/><ellipse id=\"oh\" fill=\"#f49a98\" cx=\"100\" cy=\"148\" rx=\"5\" ry=\"6\"/>\n</g>HAT</g></g>HELD</svg>","character/1":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 254\" overflow=\"visible\" stroke=\"#341e1c\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"#e9ac76\">\n<defs><path id=\"head\" d=\"M18 111Q15 78 34 54C14 29 50 3 65 25Q69 30 69 37Q99 32 129 37C132 4 184 17 166 52Q186 79 182 110C211 153 162 175 101 175S-10 154 18 111Z\"/><clipPath id=\"mask\"><use href=\"#head\"/></clipPath></defs>\n<g id=\"body\" transform=\"translate(100 252) scale(0.96 0.92) translate(-100 -252)\"><path d=\"M52 156Q39 196 47 244Q52 254 87 250Q100 249 100 219Q99 251 114 251Q154 255 155 243Q160 191 146 156Z\"/>\n<path fill=\"#fffbea\" stroke=\"none\" d=\"M52 166H148Q151 220 100 220T52 166\"/>\n<path stroke=\"#dda575\" stroke-width=\"6\" fill=\"none\" d=\"M87 190q13-5 25-3l-23 21 25-3\"/>\n<g fill=\"#fffbea\"><path id=\"left\" d=\"M58 166C9 181 9 225 48 204L56 184\"/><path id=\"right\" d=\"M142 166C191 181 191 225 152 204L144 184\"/></g></g>\nCLOTH<g transform=\"translate(100 7) scale(1 1) translate(-100 0)\"><g id=\"face\"><use href=\"#head\" stroke=\"none\"/><g clip-path=\"url(#mask)\" stroke=\"none\"><ellipse cx=\"100\" cy=\"159\" rx=\"69\" ry=\"41\" fill=\"#fffbe6\"/><g fill=\"#f39783\"><circle cx=\"24\" cy=\"149\" r=\"36\"/><circle cx=\"176\" cy=\"149\" r=\"36\"/></g></g><use href=\"#head\" fill=\"none\"/>\n<path fill=\"none\" d=\"M79 61Q84 80 97 85M91 59Q101 65 116 65\"/>\n<g id=\"eyes\" fill=\"#24161a\" stroke=\"none\"><g id=\"eyeL\"><rect x=\"63\" y=\"112\" width=\"16\" height=\"21\" rx=\"5\"/><circle cx=\"69\" cy=\"118\" r=\"4\" fill=\"white\"/></g><g id=\"eyeR\"><rect x=\"121\" y=\"112\" width=\"16\" height=\"21\" rx=\"5\"/><circle cx=\"127\" cy=\"118\" r=\"4\" fill=\"white\"/></g></g>\n<g fill=\"none\" stroke-width=\"5\"><path id=\"happyL\" d=\"M63 125Q71 111 79 123\"/><path id=\"happyR\" d=\"M121 123Q129 111 137 125\"/><path id=\"closed\" d=\"M63 121q8 7 16 0m42 0q8 7 16 0\"/><path id=\"brow\" d=\"M60 102l18 8m44 0 18-8\"/>\n<ellipse cx=\"100\" cy=\"133\" rx=\"6.5\" ry=\"4.8\" fill=\"#f18d7e\" stroke=\"none\"/>\n<path id=\"tongue\" fill=\"#ff94a5\" d=\"M90 147Q100 171 110 147L100 143Z\"/>\n<path id=\"smile\" d=\"M84 143Q89 151 100 144Q111 151 116 143\"/>\n<path id=\"sad\" d=\"M92 151q8-8 16 0\"/><ellipse id=\"oh\" fill=\"#f49a98\" cx=\"100\" cy=\"148\" rx=\"5\" ry=\"6\"/>\n</g>HAT</g></g>HELD</svg>","character/2":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 254\" overflow=\"visible\" stroke=\"#341e1c\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"#e9ac76\">\n<defs><path id=\"head\" d=\"M18 111Q15 78 34 54C14 29 50 3 65 25Q69 30 69 37Q99 32 129 37C132 4 184 17 166 52Q186 79 182 110C211 153 162 175 101 175S-10 154 18 111Z\"/><clipPath id=\"mask\"><use href=\"#head\"/></clipPath></defs>\n<g id=\"body\" transform=\"translate(100 252) scale(1 1) translate(-100 -252)\"><path d=\"M52 156Q39 196 47 244Q52 254 87 250Q100 249 100 219Q99 251 114 251Q154 255 155 243Q160 191 146 156Z\"/>\n<path fill=\"#fffbea\" stroke=\"none\" d=\"M52 166H148Q151 220 100 220T52 166\"/>\n<path stroke=\"#dda575\" stroke-width=\"6\" fill=\"none\" d=\"M87 190q13-5 25-3l-23 21 25-3\"/>\n<g fill=\"#fffbea\"><path id=\"left\" d=\"M58 166C9 181 9 225 48 204L56 184\"/><path id=\"right\" d=\"M142 166C191 181 191 225 152 204L144 184\"/></g></g>\nCLOTH<g transform=\"translate(100 0) scale(1 1) translate(-100 0)\"><g id=\"face\"><use href=\"#head\" stroke=\"none\"/><g clip-path=\"url(#mask)\" stroke=\"none\"><ellipse cx=\"100\" cy=\"159\" rx=\"69\" ry=\"41\" fill=\"#fffbe6\"/><g fill=\"#f39783\"><circle cx=\"24\" cy=\"149\" r=\"36\"/><circle cx=\"176\" cy=\"149\" r=\"36\"/></g></g><use href=\"#head\" fill=\"none\"/>\n<path fill=\"none\" d=\"M79 61Q84 80 97 85M91 59Q101 65 116 65\"/>\n<g id=\"eyes\" fill=\"#24161a\" stroke=\"none\"><g id=\"eyeL\"><rect x=\"63\" y=\"112\" width=\"16\" height=\"21\" rx=\"5\"/><circle cx=\"69\" cy=\"118\" r=\"4\" fill=\"white\"/></g><g id=\"eyeR\"><rect x=\"121\" y=\"112\" width=\"16\" height=\"21\" rx=\"5\"/><circle cx=\"127\" cy=\"118\" r=\"4\" fill=\"white\"/></g></g>\n<g fill=\"none\" stroke-width=\"5\"><path id=\"happyL\" d=\"M63 125Q71 111 79 123\"/><path id=\"happyR\" d=\"M121 123Q129 111 137 125\"/><path id=\"closed\" d=\"M63 121q8 7 16 0m42 0q8 7 16 0\"/><path id=\"brow\" d=\"M60 102l18 8m44 0 18-8\"/>\n<ellipse cx=\"100\" cy=\"133\" rx=\"6.5\" ry=\"4.8\" fill=\"#f18d7e\" stroke=\"none\"/>\n<path id=\"tongue\" fill=\"#ff94a5\" d=\"M90 147Q100 171 110 147L100 143Z\"/>\n<path id=\"smile\" d=\"M84 143Q89 151 100 144Q111 151 116 143\"/>\n<path id=\"sad\" d=\"M92 151q8-8 16 0\"/><ellipse id=\"oh\" fill=\"#f49a98\" cx=\"100\" cy=\"148\" rx=\"5\" ry=\"6\"/>\n</g>HAT</g></g>HELD</svg>","items/blue":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -50 250 305\"><path d=\"M63 180 Q48 187 62 194 Q53 204 69 208 Q68 221 82 218 Q89 232 100 222 Q111 232 118 218 Q132 221 131 208 Q147 204 138 194 Q152 187 137 180Z\" stroke=\"#67455d\" stroke-width=\"3\" fill=\"#fffefb\"/><path fill=\"#c5c9ff\" stroke=\"#533e64\" stroke-width=\"4\" d=\"M61 172Q100 185 139 172L128 207Q100 229 72 207Z\"/><g transform=\"translate(87 186) scale(.65)\"><g stroke=\"#3d3865\" stroke-width=\"2.5\"><circle cx=\"20\" cy=\"23\" r=\"14\" fill=\"#7265c9\"/><path fill=\"#58529c\" d=\"M12 13l6 1 3-5 2 5 6-1-4 5 2 4-7-2-5 2 1-5z\"/><path fill=\"#91ce68\" d=\"M21 10Q23 0 36 4Q32 14 21 10Z\"/><path stroke=\"#c3ceff\" stroke-linecap=\"round\" d=\"M11 24l2 4\"/></g></g></svg>","items/leaf":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -50 250 305\"><g transform=\"translate(142 47) rotate(24)\" stroke=\"#364d36\" stroke-width=\"3.4\"><path fill=\"none\" d=\"M0 0Q-4 14 8 23\"/><path transform=\"rotate(0)\" fill=\"#a6df79\" d=\"M0 0C-23-15-9-29 0-20C10-29 22-15 0 0Z\"/><path transform=\"rotate(90)\" fill=\"#71c882\" d=\"M0 0C-23-15-9-29 0-20C10-29 22-15 0 0Z\"/><path transform=\"rotate(180)\" fill=\"#a6df79\" d=\"M0 0C-23-15-9-29 0-20C10-29 22-15 0 0Z\"/><path transform=\"rotate(270)\" fill=\"#71c882\" d=\"M0 0C-23-15-9-29 0-20C10-29 22-15 0 0Z\"/><circle r=\"4.6\" fill=\"#ffe388\"/></g></svg>","items/red":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -50 250 305\"><path d=\"M63 180 Q48 187 62 194 Q53 204 69 208 Q68 221 82 218 Q89 232 100 222 Q111 232 118 218 Q132 221 131 208 Q147 204 138 194 Q152 187 137 180Z\" stroke=\"#67455d\" stroke-width=\"3\" fill=\"#fffefb\"/><path fill=\"#aee5ff\" stroke=\"#533e64\" stroke-width=\"4\" d=\"M61 172Q100 185 139 172L128 207Q100 229 72 207Z\"/><g transform=\"translate(100 203)\" stroke-width=\"2.2\"><path d=\"M-12-4C-13-14 12-14 12-4Q11 5 1 12Q-9 9-12-4Z\" fill=\"#ff6870\" stroke=\"#853b42\"/><path d=\"M-10-11L-3-11 0-16 3-11 10-11 4-5 0-8-5-5Z\" fill=\"#92d271\" stroke=\"#466c40\"/><path d=\"M-6-3v2M0-2v2M6-3v2M-2 5v1M3 4v1\" stroke=\"#fff1bd\"/></g></svg>","items/santa":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -50 250 305\"><g stroke=\"#49252b\" stroke-width=\"4.6\"><path fill=\"#e94a48\" d=\"M59 35Q67-10 89-29Q106-42 126-29L152 0 131 6 113-5Q130 13 138 38Z\"/><path fill=\"#c63541\" stroke=\"none\" d=\"M111-10Q127 10 128 28L109 27Z\"/><path d=\"M112-4L119 4\" fill=\"none\"/><path fill=\"#fffdf3\" d=\"M54 28Q93 17 139 26Q152 27 148 42Q147 50 136 48Q95 41 60 49Q49 51 48 41Q45 32 54 28Z\"/><circle cx=\"148\" cy=\"1\" r=\"14\" fill=\"#fffdf3\"/><path stroke=\"#fff\" d=\"M83-6l-4 9\"/></g></svg>","items/tie":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -50 250 305\"><path fill=\"#7cd5b6\" stroke-width=\"4\" d=\"M55 161L143 162 177 187 150 185 161 207 132 190 100 206 59 185Z\"/><path stroke=\"#fcfbd4\" stroke-width=\"4\" d=\"M68 181l32 18 29-14\" fill=\"none\"/></svg>","items/wind":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -50 250 305\"><path d=\"M163 203L202 139\" stroke=\"#664333\" stroke-width=\"8\"/><path d=\"M163 203L202 139\" stroke=\"#ffcf7c\" stroke-width=\"4\"/><g transform=\"translate(202 139)\"><g stroke=\"#285568\" stroke-width=\"2.7\"><g transform=\"rotate(0)\"><path fill=\"#66cfff\" d=\"M0 0L-12-30 14-30Q22-9 0 0Z\"/><path fill=\"#497ecf\" d=\"M0 0L14-30Q22-9 0 0Z\"/></g><g transform=\"rotate(90)\"><path fill=\"#7ddb93\" d=\"M0 0L-12-30 14-30Q22-9 0 0Z\"/><path fill=\"#3eab87\" d=\"M0 0L14-30Q22-9 0 0Z\"/></g><g transform=\"rotate(180)\"><path fill=\"#66cfff\" d=\"M0 0L-12-30 14-30Q22-9 0 0Z\"/><path fill=\"#497ecf\" d=\"M0 0L14-30Q22-9 0 0Z\"/></g><g transform=\"rotate(270)\"><path fill=\"#7ddb93\" d=\"M0 0L-12-30 14-30Q22-9 0 0Z\"/><path fill=\"#3eab87\" d=\"M0 0L14-30Q22-9 0 0Z\"/></g><circle r=\"6.5\" fill=\"#ffdb77\"/></g></g><path fill=\"#fffbea\" stroke-width=\"4\" d=\"M150 198Q150 183 164 187Q179 193 167 205Q156 212 150 198Z\"/></svg>"};
+async function asset(name){return images[name]}
+async function loadArt() {
+  await Promise.all([
+    asset("backgrounds/forest").then((svg) =>
+      document
+        .getElementById("flurries")
+        .insertAdjacentHTML("beforebegin", svg),
+    ),
+    ...[0, 1, 2].map(async (i) => (baseArt[i] = await asset("character/" + i))),
+    ...slots
+      .flat()
+      .filter((k) => k !== "none")
+      .map(
+        async (k) =>
+          (items[k] = (await asset("items/" + k)).replace(
+            /^<svg[^>]*>|<\/svg>$/g,
+            "",
+          )),
+      ),
+  ]);
+}
+
+function drawPet(i, set, preview = false) {
+  const [cloth, hand, hat] = set;
+  let figure = baseArt[i];
+  let wear =
+    cloth === "none"
+      ? ""
+      : '<g transform="translate(100 ' +
+        [0, -6, -9][i] +
+        ") scale(" +
+        [1, 1, 1.035][i] +
+        ' 1) translate(-100 0)">' +
+        items[cloth] +
+        "</g>";
+  let grip = "";
+  if (hand !== "none") {
+    figure = figure.replace(
+      "M142 166C191 181 191 225 152 204L144 184",
+      "M142 166Q163 174 164 194L152 201 144 184",
+    );
+    grip =
+      '<g transform="translate(' +
+      [-4, 0, 2][i] +
+      " " +
+      [6, 0, -4][i] +
+      ')">' +
+      items[hand] +
+      "</g>";
+  }
+  figure = figure
+    .replace("CLOTH", wear)
+    .replace("HELD", grip)
+    .replace("HAT", items[hat] || "");
+  if (preview)
+    figure = figure
+      .replace(/<path id="happyL"[\s\S]*?(?=<ellipse cx="100" cy="133")/, "")
+      .replace(
+        /<path id="tongue"[^>]*\/>|<path id="sad"[^>]*\/>|<ellipse id="oh"[^>]*\/>/g,
+        "",
+      )
+      .replace(/id="(\w+)"/g, 'id="p' + i + '$1"')
+      .replaceAll("#head", "#p" + i + "head")
+      .replaceAll("#mask", "#p" + i + "mask")
+      .replace('viewBox="0 0 200 254"', 'viewBox="-29 -46 264 310"');
+  return figure;
+}
+
+function talkFor(k, s, stage, pick) {
+  if (!groups[k]) return k;
+  const list = groups[k][stage() + 1].split("|");
+  if (k === "wake" && greeting(s, Date.now())) return greeting(s, Date.now());
+  return pick(list);
+}
+
+function earMotion($) {
+  let earFrame = 0;
+  return function bounceEars(jump = false) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const h = $("head");
+    if (!h) return;
+    cancelAnimationFrame(earFrame);
+    const start = performance.now(),
+      strength = jump ? 1 : 0.73;
+    function spring(ms) {
+      if (ms < 0 || ms > 495) return 0;
+      let u = ms / 495;
+      return strength * Math.sin(u * 3.6 * Math.PI) * (1 - u) ** 1.6;
+    }
+    function frame(now) {
+      const t = now - start;
+      const flex = (m) =>
+        jump
+          ? -0.65 * spring(m - 116) + spring(m - 405) - 0.75 * spring(m - 735)
+          : spring(m);
+      const l = flex(t),
+        r = flex(t - 44);
+      h.setAttribute(
+        "d",
+        "M18 111Q15 78 34 54C" +
+          [14 - 3 * l, 29 - 6 * l, 50 - 3 * l, 3 - 9 * l, 65, 25 - 3 * l].join(
+            " ",
+          ) +
+          "Q69 30 69 37Q99 32 129 37C" +
+          [132 + 2 * r, 4 - 9 * r, 184 + 4 * r, 17 - 6 * r, 166, 52].join(" ") +
+          "Q186 79 182 110C211 153 162 175 101 175S-10 154 18 111Z",
+      );
+      if (t < (jump ? 1280 : 550) && h.isConnected)
+        earFrame = requestAnimationFrame(frame);
+    }
+    earFrame = requestAnimationFrame(frame);
+  };
+}
+function bindHold({
+  el,
+  pick,
+  holdingNow,
+  setHolding,
+  stopTimer,
+  doIt,
+  pet,
+  room,
+  store,
+  chime,
+  bounceEars,
+  sparkle,
+  pose,
+  idle,
+}) {
+  let pulse = null,
+    origin = null;
+  function end() {
+    if (!pulse) return;
+    clearTimeout(pulse);
+    pulse = null;
+    setHolding(false);
+    stopTimer(1700);
+  }
+  el.style.touchAction = "none";
+  el.onpointerdown = (e) => {
+    if (!e.isPrimary || e.button !== 0 || holdingNow()) return;
+    el.setPointerCapture(e.pointerId);
+    origin = e;
+    doIt("pet");
+    if (store.getState().away) return;
+    setHolding(true);
+    stopTimer();
+    let beat = 0;
+    const repeat = () => {
+      if (store.getState().away || document.hidden) return end();
+      chime("pet");
+      if (beat % 2 === 0) bounceEars();
+      let r = room.getBoundingClientRect();
+      sparkle(
+        "pet",
+        el === pet
+          ? Math.min(
+              92,
+              Math.max(1, ((origin.clientX - r.left) * 100) / r.width),
+            )
+          : pick([28, 61]),
+        el === pet
+          ? Math.min(
+              86,
+              Math.max(25, ((origin.clientY - r.top) * 100) / r.height),
+            )
+          : 50,
+      );
+      if (Math.random() < 0.38) pose("pet");
+      pulse = setTimeout(repeat, [450, 365, 560, 395][beat++ % 4]);
+    };
+    pulse = setTimeout(repeat, 370);
+  };
+  el.onpointermove = (e) => {
+    if (pulse) origin = e;
+  };
+  el.onlostpointercapture = el.onpointerup = el.onpointercancel = end;
+  el.onclick = (e) => {
+    if (!e.detail && !e.pointerType) doIt("pet");
+  };
+  window.addEventListener("blur", end);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) end();
+  });
+}
+
+function wardrobePanel({
+  $,
+  book,
+  look,
+  stage,
+  fitted,
+  tick,
+  idle,
+  chime,
+  store,
+}) {
+  let previewStage,
+    selected = 0,
+    pending;
+  const cards = [...document.querySelectorAll(".agePick")];
+  function loadPlan() {
+    previewStage = stage();
+    selected = look();
+    pending = [...fitted(selected)];
+  }
+  function selectForm(i) {
+    if (stage() !== 2) return;
+    selected = i;
+    pending = [...fitted(i)];
+    gallery();
+  }
+  function gallery() {
+    const adult = stage() === 2;
+    if (previewStage !== stage()) loadPlan();
+    cards.forEach((card, i) => {
+      card.disabled = !adult;
+      card.setAttribute("aria-pressed", selected === i);
+      card.querySelector(".mini").innerHTML = drawPet(
+        i,
+        i === selected ? pending : fitted(i),
+        true,
+      );
+      card.querySelector("small").textContent = adult
+        ? look() === i
+          ? "使用中"
+          : selected === i
+            ? "试穿中"
+            : "试穿"
+        : ["第 1 天", "第 4 天", "第 8 天"][i];
+    });
+    $("hint").textContent = adult
+      ? "每类限选一件，每种形态单独保存搭配。"
+      : "现在就能换装，第 8 天起可自由切换形态。";
+    for (let el of $("gear").querySelectorAll("button")) {
+      el.setAttribute(
+        "aria-pressed",
+        el.dataset.item === pending[+el.dataset.slot],
+      );
+    }
+    const dirty =
+      selected !== look() || pending.some((v, j) => v !== fitted(selected)[j]);
+    $("apply").disabled = !dirty;
+    $("apply").textContent = dirty ? "应用搭配" : "已应用";
+  }
+  redrawGear=()=>{ $("gear").replaceChildren(); slots.forEach((options, j) => {
+    const row = document.createElement("div");
+    row.className = "rack";
+    const heading = document.createElement("b");
+    heading.textContent = ["衣服", "手持", "头饰"][j];
+    row.append(heading);
+    for (let item of options) {
+      const b = document.createElement("button");
+      b.dataset.slot = j;
+      b.dataset.item = item;
+      b.innerHTML =
+        '<svg aria-hidden="true" viewBox="' +
+        (views[item] || "0 0 40 40") +
+        '" stroke="#482f29" stroke-linecap="round" stroke-linejoin="round">' +
+        (item === "wind"
+          ? items.wind.split('<path fill=\"#fffbea\"')[0]
+          : items[item] ||
+            '<circle cx="20" cy="20" r="14" fill="none" stroke="#99776a" stroke-width="3"/><path d="M10 30L30 10" stroke="#99776a" stroke-width="3"/>') +
+        "</svg>" +
+        namesByItem[item];
+      b.onclick = () => {
+        if (previewStage !== stage()) loadPlan();
+        pending[j] = item;
+        gallery();
+      };
+      row.append(b);
+    }
+    $("gear").append(row);
+  });
+  }; redrawGear();
+  cards.forEach(
+    (card, i) =>
+      (card.onclick = () => {
+        if (i !== selected) selectForm(i);
+      }),
+  );
+  $("album").onclick = () => {
+    tick();
+    loadPlan();
+    gallery();
+    book.showModal();
+    book.scrollTop = 0;
+  };
+  $("done").onclick = () => book.close();
+  $("apply").onclick = () => {
+    tick();
+    if (!store.dispatch("equip", { form: selected, gear: pending })) return;
+    idle();
+    chime();
+    book.close();
+  };
+  return gallery;
+}
+
+function setupSettings({
+  $,
+  dialog,
+  tick,
+  say,
+  store,
+  repo,
+  status,
+  replace,
+}) {
+  $("config").onclick = () => {
+    tick();
+    status();
+    dialog.showModal();
+  };
+  $("closeBtn").onclick = () => dialog.close();
+  $("full").onclick = async () => {
+    dialog.close();
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch {
+      say("可用浏览器的「添加到主屏幕」哦。");
+    }
+  };
+
+  settings({dialog,tick,store,repo,status,replace});
+}
+function mount(store, repo, status, canReload) {
+  const $ = (id) => document.getElementById(id),
+    pet = $("pet"),
+    room = $("room"),
+    dialog = document.querySelector("dialog"),
+    pick = (a) => a[Math.floor(Math.random() * a.length)];
+
+  let s = store.getState(),
+    timer,
+    poseTimer,
+    active = false,
+    holding = false;
+  const days = () => daysAt(s, Date.now()),
+    stage = () => stageAt(s, Date.now());
+  const book = $("book"),
+    look = () => appearance(s, Date.now());
+  const talk = (k) => talkFor(k, s, stage, pick);
+  const chime = (a) => playSound(a, s.sound);
+  const bounceEars = earMotion($);
+  function hold(el) {
+    bindHold({
+      el,
+      pick,
+      holdingNow: () => holding,
+      setHolding: (v) => (holding = v),
+      stopTimer: (ms) => {
+        clearTimeout(timer);
+        if (ms) timer = setTimeout(idle, ms);
+      },
+      doIt,
+      pet,
+      room,
+      store,
+      chime,
+      bounceEars,
+      sparkle,
+      pose,
+      idle,
+    });
+  }
+  for (const k of ["logo", "album", "config"]) $(k).innerHTML = icon(k);
+  const stats = [
+    ["food", "饱腹", "feed", "#ffb54e"],
+    ["mood", "心情", "mood", "#fe889e"],
+    ["clean", "清洁", "clean", "#68c6e9"],
+    ["hp", "健康", "hp", "#82c97a"],
+  ];
+  for (let [k, n, i, c] of stats)
+    $("stats").insertAdjacentHTML(
+      "beforeend",
+      '<article aria-label="' +
+        n +
+        '">' +
+        icon(i) +
+        '<div role="meter" aria-label="' +
+        n +
+        '" aria-valuemin="0" aria-valuemax="100"><i id="bar' +
+        k +
+        '" style="--bar:' +
+        c +
+        '"></i></div></article>',
+    );
+  for (let [k, n, b, c] of [
+    ["feed", "喂食", "ffe2a3", "efb067"],
+    ["play", "玩耍", "ffd2d7", "ee979e"],
+    ["bath", "洗澡", "c9edff", "87c5e1"],
+    ["sleep", "睡觉", "e1d9ff", "b7a6df"],
+    ["med", "吃药", "daf1bf", "9bc784"],
+    ["pet", "抚摸", "ffdac1", "eeaa81"],
+  ]) {
+    let btn = document.createElement("button");
+    btn.innerHTML =
+      icon(k) +
+      '<span style="color:inherit;font-size:inherit" id="btn' +
+      k +
+      '">' +
+      n +
+      "</span>";
+    btn.style = "--bg:#" + b + ";--edge:#" + c;
+    if (k === "pet") hold(btn);
+    else btn.onclick = () => doIt(k);
+    document.querySelector("nav").append(btn);
+  }
+  function fitted(i) {
+    return s.outfits[i];
+  }
+
+  const gallery = wardrobePanel({
+    $,
+    book,
+    look,
+    stage,
+    fitted,
+    tick,
+    idle,
+    chime,
+    store,
+  });
+  store.subscribe((next, event) => {
+    s = next;
+    if (event.type !== "notice") render();
+    if (event.type === "replace") {
+      clearTimeout(timer);
+      dialog.close();
+      skyTime();
+      idle();
+    }
+  });
+  function skyTime() {
+    const now = Date.now(),
+      u = dayFraction(s, now),
+      phase = forestPhase(s, now);
+    let f = u < 0.625 ? u / 0.625 : (u - 0.625) / 0.375;
+    $("sky").dataset.phase = phase;
+    $("orb").style.left = 14 + 72 * f + "%";
+    $("orb").style.top = 20 - 12 * Math.sin(f * Math.PI) + "%";
+    $("hand").setAttribute(
+      "transform",
+      "rotate(" + 360 * Math.max(0, (now - s.last) / STEP) + " 24 25)",
+    );
+  }
+  for (let i = 0; i < 44; i++) {
+    let star = document.createElement("i");
+    star.style =
+      "left:" +
+      Math.random() * 98 +
+      "%;top:" +
+      Math.random() * 54 +
+      "%;animation-delay:-" +
+      Math.random() * 4 +
+      "s";
+    $("stars").append(star);
+  }
+
+  function say(msg) {
+    $("thought").classList.toggle("long", msg.length > 16);
+    $("thought").textContent = msg;
+    $("thought").animate(
+      [
+        { opacity: 0.4, transform: "scale(.93)" },
+        { opacity: 1, transform: "scale(1)" },
+      ],
+      { duration: 340 },
+    );
+  }
+  function pose(a) {
+    let st = state(s);
+    pet.className =
+      s.sleep || st === "虚弱"
+        ? "tired"
+        : st === "生气"
+          ? "mad"
+          : a === "med" || st === "饿肚子"
+            ? "wow hug"
+            : a === "feed"
+              ? "hug joy"
+              : a === "bath"
+                ? "joy"
+                : a || (st === "开心" && Math.random() < 0.36)
+                  ? Math.random() < 0.11
+                    ? "joy both"
+                    : pick(["wink wave", "laugh", "wink", "joy hug", "joy"])
+                  : "";
+    clearTimeout(poseTimer);
+    if (pet.classList.contains("both"))
+      poseTimer = setTimeout(() => pet.classList.remove("both"), 780);
+  }
+  function render() {
+    updateWeather();
+    let d = days(),
+      form = look();
+    const suit = fitted(form),
+      id = form + ":" + suit.join("-");
+    if ($("portrait").dataset.look !== id) {
+      $("portrait").innerHTML = drawPet(form, suit);
+      $("portrait").dataset.look = id;
+      $("portrait").dataset.wind = suit[1] === "wind";
+      room.dataset.cap = suit[2] === "santa" ? String(form) : "off";
+    }
+    if (book.open) gallery();
+    $("age").textContent =
+      (d < 4 ? "宝宝" : d < 8 ? "少年" : "成年") + " · 第 " + d + " 天";
+    pet.style.setProperty(
+      "--size",
+      [47, 51, 55][form] - (suit[2] === "santa" ? 4 : 0) + "%",
+    );
+    for (let [k] of stats) {
+      $("bar" + k).parentNode.setAttribute("aria-valuenow", s[k]);
+      $("bar" + k).style.width = s[k] + "%";
+    }
+    $("audioBtn").innerHTML = icon(s.sound ? "audioBtn" : "mute");
+    $("btnsleep").textContent = s.sleep ? "叫醒" : "睡觉";
+    room.classList.toggle("night", !!s.sleep);
+    pet.hidden = $("shadow").hidden = s.away;
+    $("note").hidden = !s.away;
+  }
+  let greeted = "",
+    lastSnowLine = -1;
+  function updateWeather() {
+    const sky = $("sky"),
+      flakes = $("flurries");
+    sky.classList.toggle("snow", !!s.snow);
+    if (!s.snow) {
+      lastSnowLine = -1;
+      return;
+    }
+    if (flakes.childElementCount) return;
+    for (let i = 0; i < 82; i++) {
+      const f = document.createElement("i"),
+        r = i % 7 === 0 ? 3 : 2 + Math.floor(Math.random() * 4);
+      f.style.cssText =
+        "left:" +
+        Math.random() * 100 +
+        "%;--y:" +
+        Math.random() * 90 +
+        "%;--r:" +
+        r +
+        "px;--o:" +
+        (Math.random() * 0.5 + 0.42) +
+        ";--d:" +
+        (12 - r + Math.random() * 4) +
+        "s;--delay:-" +
+        Math.random() * 17 +
+        "s;--x:" +
+        (Math.random() * 60 - 30) +
+        "px";
+      flakes.append(f);
+    }
+  }
+  function idle(arrival = false, allowNotice = false) {
+    active = false;
+    pose();
+    const st = state(s),
+      hello = greeting(s, Date.now());
+    const notice =
+      allowNotice && !document.hidden && !book.open && !dialog.open
+        ? store.dispatch("notice")
+        : "";
+    if (notice) {
+      say(talk(notice));
+      clearTimeout(timer);
+      timer = setTimeout(() => idle(), 4200);
+      return;
+    }
+    let msg = talk(s.sleep || s.away ? st : st === "开心" ? "开心" : "悠闲");
+    if (!s.sleep && !s.away && !["虚弱", "生气"].includes(st)) {
+      if (s.snow && lastSnowLine === -1) {
+        lastSnowLine = 0;
+        msg = snowWords[0];
+      } else if (hello && hello !== greeted) {
+        greeted = hello;
+        msg = hello;
+      } else if (s.snow && Math.random() < 0.35) {
+        lastSnowLine = (lastSnowLine + 1 + Math.floor(Math.random() * 2)) % 3;
+        msg = snowWords[lastSnowLine];
+      } else if (arrival) msg = talk("wake");
+    }
+    say(msg);
+  }
+  function tick(force = false, interacting = false) {
+    const now = Date.now(),
+      sleeping = s.sleep,
+      last = s.last;
+    store.dispatch("tick", null, now);
+    skyTime();
+    const hello = greeting(s, now),
+      shown = $("thought").textContent;
+    if (hello !== greeted) greeted = "";
+    if (force || last !== s.last || sleeping !== s.sleep) {
+      if (force) render();
+      if (!interacting && (force || (!active && !holding))) {
+        clearTimeout(timer);
+        idle(!!sleeping && !s.sleep && now - sleeping < 3600000, true);
+      }
+    } else if (
+      (salutations.includes(shown) && shown !== hello) ||
+      (!s.snow && snowWords.includes(shown))
+    ) {
+      idle();
+    }
+  }
+
+  function sparkle(a, x, y) {
+    let el = document.createElement("div");
+    el.className = "fx";
+    el.innerHTML = s.sleep
+      ? "z Z"
+      : icon(
+          a === "bath"
+            ? "clean"
+            : ["feed", "med", "play"].includes(a)
+              ? a
+              : "mood",
+        );
+    el.style.left = x + "%";
+    el.style.top = y + "%";
+    room.append(el);
+    el.animate(
+      [
+        { opacity: 0, transform: "scale(.3)" },
+        { opacity: 1, offset: 0.28, transform: "translateY(-18px) scale(1)" },
+        {
+          opacity: 0,
+          transform:
+            "translate(" +
+            pick([-16, 16]) +
+            "px,-72px) scale(.62) rotate(15deg)",
+        },
+      ],
+      { duration: 1450, easing: "ease-out" },
+    ).onfinish = () => el.remove();
+  }
+  function doIt(a) {
+    tick(false, true);
+    let old = { ...s },
+      msg = store.dispatch("action", a),
+      st = state(s);
+    chime(a);
+    active = true;
+    clearTimeout(timer);
+    pose(a);
+    let bad = ["生气", "虚弱", "出走中", "饿肚子", "脏兮兮"].includes(st);
+    say(talk(msg));
+    if (a === "feed" && s.food > old.food)
+      $("snack").animate(
+        [
+          { opacity: 0, transform: "translateY(22px)" },
+          { opacity: 1, offset: 0.2 },
+          {
+            opacity: 1,
+            transform: "translateY(-10px) scale(.92)",
+            offset: 0.75,
+          },
+          { opacity: 0, transform: "translateY(-17px) scale(.25)" },
+        ],
+        { duration: 1100 },
+      );
+    let high = a === "play" && !bad && !s.sleep;
+    if (high || a === "pet") bounceEars(high);
+    pet.animate(
+      [
+        "scale(1)",
+        "scale(1.05,.93)",
+        "translateY(" +
+          (high ? -Math.min(25, room.clientHeight * 0.052) : -5) +
+          "px) rotate(-4deg)",
+        "rotate(3deg)",
+        "scale(1)",
+      ].map((transform) => ({ transform })),
+      { duration: high ? 1040 : 780, easing: "ease-in-out" },
+    );
+    if (!s.away && (!bad || a === "med" || a === "pet"))
+      for (let i = 0; i < 3; i++)
+        setTimeout(
+          () =>
+            sparkle(
+              a,
+              i % 2 ? 69 : 24 + Math.random() * 6,
+              45 + Math.random() * 24,
+            ),
+          i * 180,
+        );
+    timer = setTimeout(idle, 3600);
+  }
+  hold(pet);
+  $("note").onclick = () => doIt("home");
+
+  $("audioBtn").onclick = () => {
+    store.dispatch("sound");
+    if (!s.sound) mute();
+    else chime();
+  };
+  setupSettings({
+    $,
+    dialog,
+    tick,
+    say,
+    store,
+    repo,
+    status,
+    replace: (next) => {
+      store.dispatch("replace", next);
+      tick(true);
+      status();
+    },
+  });
+  tick(true);
+  pet.className = state(s) === "开心" ? "" : pet.className;
+  setInterval(tick, 1000);
+  setInterval(() => {
+    if (!holding && !active && !document.hidden) {
+      pose();
+      if (s.sleep) sparkle("sleep", 67, 37);
+    }
+  }, 5400);
+  setInterval(() => {
+    if (!holding && !active && !document.hidden) idle(false, true);
+  }, 22000);
+
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()})
+}
+const baseSlots=structuredClone(slots),baseGroups=structuredClone(groups)
+const offlineBuild=2, forestSite='https://qifanwang-iris.github.io/forest/'
+const key='forest.offline.save'
+const el=id=>document.getElementById(id)
+function ensure(ok,msg='文件内容不完整或不符合格式。'){if(!ok)throw Error(msg)}
+function keys(o,allowed){
+ ensure(o && typeof o==='object' && !Array.isArray(o) && Object.keys(o).every(k=>allowed.split(' ').includes(k)))
+}
+function textOk(s,max=32){return typeof s==='string'&&s.trim()&&s.length<=max&&!/[<>&|\x00-\x1f]/.test(s)}
+function validId(s){return typeof s==='string'&&/^[a-z][a-z0-9-]{0,31}$/.test(s)}
+function validatePack(p){
+ keys(p,'type format id name version minBuild lines gear')
+ ensure(p.type==='forest-pack'&&p.format===1,'请选择森林更新包 JSON。')
+ ensure(validId(p.id)&&textOk(p.name,20)&&Number.isSafeInteger(p.version)&&p.version>0)
+ ensure(Number.isSafeInteger(p.minBuild)&&p.minBuild>0&&p.minBuild<=offlineBuild,'这个包需要新版 forest.html。')
+ ensure(Array.isArray(p.lines)&&Array.isArray(p.gear)&&p.lines.length<=80&&p.gear.length<=12&&p.lines.length+p.gear.length>0)
+ for(const line of p.lines){
+   keys(line,'stage event text')
+   ensure([0,1,2].includes(line.stage)&&typeof line.event==='string'&&Object.hasOwn(baseGroups,line.event)&&textOk(line.text))
+ }
+ const ids=new Set()
+ for(const item of p.gear){
+   keys(item,'slot id name shapes')
+   ensure(validId(item.id)&&!ids.has(item.id)&&textOk(item.name,7)&&[0,1,2].includes(item.slot),'道具名称、类别或编号有误。')
+   ids.add(item.id)
+   ensure(Array.isArray(item.shapes)&&item.shapes.length>0&&item.shapes.length<=50)
+   for(const shape of item.shapes){
+     keys(shape,'path color stroke width')
+     ensure(typeof shape.path==='string'&&shape.path.length<=600&&/^[Mm][0-9MLHVQCTSAZmlhvqctsaz., \-]+$/.test(shape.path))
+     for(const c of [shape.color,shape.stroke])ensure(typeof c==='string'&&/^(none|#[a-f0-9]{6})$/i.test(c))
+     ensure(Number.isFinite(shape.width)&&shape.width>=0&&shape.width<=12)
+   }
+ }
+ ensure(JSON.stringify(p).length<=60000,'单个更新包过大。')
+ return p
+}
+function catalogue(packs){
+ ensure(Array.isArray(packs)&&packs.length<=32&&JSON.stringify(packs).length<=300000,'扩展内容超出容量。')
+ const choices=structuredClone(baseSlots),seen=new Set()
+ for(const p of packs){
+   validatePack(p)
+   ensure(!seen.has(p.id),'备份中存在重复的包。')
+   seen.add(p.id)
+   for(const i of p.gear)choices[i.slot].push(p.id+':'+i.id)
+ }
+ return choices
+}
+function activate(packs){
+ const next=catalogue(packs)
+ for(const row of slots)for(const id of row)if(id.includes(':')){
+   delete namesByItem[id];delete items[id];delete views[id]
+ }
+ slots.splice(0,3,...next)
+ Object.assign(groups,structuredClone(baseGroups))
+ for(const p of packs){
+   for(const l of p.lines){
+     const list=groups[l.event],k=l.stage+1
+     if(!list[k].split('|').includes(l.text))list[k]+='|'+l.text
+   }
+   for(const i of p.gear){
+     const id=p.id+':'+i.id
+     namesByItem[id]=i.name
+     views[id]=['40 154 120 90','144 98 102 122','70 -15 120 96'][i.slot]
+     items[id]=i.shapes.map(s=>'<path d="'+s.path+'" fill="'+s.color+'" stroke="'+s.stroke+'" stroke-width="'+s.width+'"/>').join('')
+   }
+ }
+}
+function fittedSave(s,choices){
+ return {...s,outfits:s.outfits.map(row=>row.map((id,j)=>choices[j].includes(id)?id:'none'))}
+}
+function bundle(save,packs){return {type:'forest-backup',format:1,save,packs}}
+function unpack(x){
+ keys(x,'type format save packs')
+ ensure(x.type==='forest-backup'&&x.format===1,'请选择完整备份 JSON。')
+ const allowed=catalogue(x.packs),previous=slots.slice()
+ try{
+   slots.splice(0,3,...allowed)
+   return bundle(migrate(JSON.stringify(x.save)),x.packs)
+ }finally{slots.splice(0,3,...previous)}
+}
+function planPack(p,packs){
+ validatePack(p)
+ const last=packs.find(a=>a.id===p.id)
+ ensure(!last||last.version<p.version,'已安装相同或更新的包。')
+ const next=[...packs.filter(a=>a.id!==p.id),p]
+ catalogue(next)
+ return next
+}
+function createLocal(db){
+ let last=null,previous=null,locked=false,temporary=false
+ function read(){
+   try{last=db.getItem(key)}catch{temporary=true}
+   if(last===null){
+     const first=bundle(fresh(Date.now()),[])
+     if(!temporary)try{write(first)}catch{temporary=true}
+     return first
+   }
+   locked=true
+   const data=JSON.parse(last)
+   previous=data.previous??null
+   const current=unpack(data.current)
+   locked=false
+   return current
+ }
+ function write(current,checkpoint=false){
+   ensure(!locked,'原存档受保护，请先恢复备份。')
+   if(!temporary)ensure(db.getItem(key)===last,'其他窗口已更新，请先导出并重新打开。')
+   const prev=checkpoint&&last?JSON.parse(last).current:previous
+   const raw=JSON.stringify({current,previous:prev})
+   if(!temporary)db.setItem(key,raw)
+   last=raw;previous=prev
+ }
+ function restore(s){
+   if(!locked)return write(s,true)
+   ensure(last!==null&&db.getItem(key)===last,'请重新打开文件。')
+   let old
+   try{old=JSON.parse(last).current}catch{}
+   ensure(!(old?.save?.version>SAVE_VERSION||old?.format>1),'请使用新版游戏。')
+   db.setItem(key+'.protected',last)
+   locked=false
+   try{write(s)}catch(e){locked=true;throw e}
+ }
+ return {read,write,restore,previous:()=>previous,temporary:()=>temporary,locked:()=>locked}
+}
+
+function releaseInfo(data){
+ ensure(Number.isSafeInteger(data.build)&&data.build>0,'版本信息不完整。')
+ const newer=Number.isSafeInteger(data.offlineBuild)&&data.offlineBuild>offlineBuild
+ const web=data.build>build
+ return {newer,web,message:newer?'有新版 forest.html，更新前请先导出完整备份。':web?'网页版已更新，暂无新版离线文件。':'未发现新版本。'}
+}
+function updates(){
+ let checking=false,lastCheck=0,dismissed=false
+ async function check(manual=false){
+  if(checking||(!manual&&(document.hidden||Date.now()-lastCheck<900000)))return
+  checking=true;lastCheck=Date.now()
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),7000)
+  el('checkNow').disabled=true
+  el('checkStatus').textContent='正在检查更新…'
+  try{
+   const r=await fetch(forestSite+'version.json',{signal:controller.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'})
+   ensure(r.ok)
+   const {newer,web,message}=releaseInfo(await r.json())
+   el('checkStatus').textContent=message
+   el('getNew').hidden=!newer
+   el('visit').hidden=!web
+   el('update').hidden=dismissed||!(newer||web)
+   el('update').textContent=newer?'新版森林到啦 · 查看':'网页版已更新 · 查看'
+  }catch{el('checkStatus').textContent='暂时连不上更新站，离线游玩不受影响。'}
+  finally{checking=false;clearTimeout(timer);el('checkNow').disabled=false}
+ }
+ el('getNew').onclick=async()=>{
+  if(!confirm('请先保留完整备份。下载后打开新文件，必要时导入备份。继续下载？'))return
+  const controller=new AbortController(),t=setTimeout(()=>controller.abort(),20000)
+  try{
+   const res=await fetch(forestSite+'forest.html',{signal:controller.signal,redirect:'error',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'})
+   ensure(res.ok)
+   const body=await res.text()
+   ensure(body.includes('name="forest-offline"'))
+   saveFile(body,'forest.html','text/html')
+  }catch{el('checkStatus').textContent='新版下载未完成，请稍后重试或向作者索取文件。'}
+  finally{clearTimeout(t)}
+ }
+ el('visit').href=forestSite
+ el('checkNow').onclick=()=>check(true)
+ el('update').onclick=()=>{
+   dismissed=true;el('update').hidden=true
+   el('config').click();el('checkNow').scrollIntoView({block:'center'})
+ }
+ check()
+ setInterval(()=>check(),900000)
+ for(const event of ['online','focus'])window.addEventListener(event,()=>check(event==='online'))
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()})
+}
+function saveFile(raw,name,type='application/json'){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([raw],{type}))
+ a.download=name
+ document.body.append(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function exportJSON(kind,x){
+ saveFile(JSON.stringify(x),'forest-'+kind+'-'+new Date().toISOString().replace(/:/g,'-')+'.json')
+}
+function choose(id,button,callback){
+ const input=el(id)
+ el(button).onclick=()=>input.click()
+ input.onchange=async()=>{
+  const file=input.files[0];input.value=''
+  if(!file)return
+  try{
+   ensure(file.size<=1800000,'文件太大。')
+   const data=JSON.parse(await file.text())
+   callback(data)
+  }catch(err){alert(err instanceof SyntaxError?'无法识别 JSON 文件。':err.message)}
+ }
+}
+let packs=[],issue='',redrawGear
+function settings({dialog,tick,store,repo,status,replace}){
+ function commit(data){
+   repo.restore(data)
+   packs=data.packs;activate(packs)
+   redrawGear()
+   el('portrait').removeAttribute('data-look')
+   issue=''
+   replace(data.save)
+   list()
+ }
+ function change(next,message){
+   const choices=catalogue(next)
+   if(!confirm(message+'\n已穿戴的失效道具会卸下，原进度和更新包将自动备份。'))return
+   tick()
+   commit(bundle(fittedSave(store.getState(),choices),next))
+ }
+ function list(){
+   const panel=el('packList');panel.replaceChildren()
+   el('packCount').textContent='已安装 '+packs.length+' 个'
+   if(!packs.length)panel.textContent='还没有更新包，导入作者发来的 JSON 即可。'
+   for(const p of packs){
+     const row=document.createElement('div'),label=document.createElement('div'),name=document.createElement('b'),detail=document.createElement('small'),del=document.createElement('button')
+     name.textContent=p.name+' · v'+p.version
+     detail.textContent=p.gear.length+' 件配饰 · '+p.lines.length+' 条心声'
+     del.textContent='移除'
+     del.onclick=()=>{try{change(packs.filter(a=>a.id!==p.id),'移除「'+p.name+'」？')}catch(err){alert(err.message)}}
+     label.append(name,detail);row.append(label,del);panel.append(row)
+   }
+ }
+ list()
+ el('backup').onclick=()=>{
+   tick()
+   const state=store.getState(),web=fittedSave(state,baseSlots)
+   if(JSON.stringify(state.outfits)!==JSON.stringify(web.outfits)&&!confirm('网页版不支持的配饰只会从导出副本卸下。要保留全部内容，请另存完整备份。继续导出普通存档？'))return
+   exportJSON('save',web)
+ }
+ el('complete').onclick=()=>{tick();exportJSON('backup',bundle(store.getState(),packs))}
+ choose('file','importBtn',data=>{
+   ensure(!data?.type,'完整备份请点「导入完整备份」，更新包请点「导入更新包」。')
+   const next=migrate(JSON.stringify(data))
+   if(confirm('替换养成进度并保留已安装的更新包？'))commit(bundle(next,packs))
+ })
+ choose('restoreFile','restoreFull',data=>{
+   const next=unpack(data)
+   if(confirm('恢复完整备份？当前进度和所有更新包将替换为备份中的进度与 '+next.packs.length+' 个包。'))commit(next)
+ })
+ choose('packFile','addPack',data=>{
+   const next=planPack(data,packs)
+   change(next,(next.length===packs.length?'升级':'安装')+'「'+data.name+'」？包含 '+data.gear.length+' 件配饰、'+data.lines.length+' 条心声。')
+ })
+ el('recover').onclick=()=>{
+   try{
+     const next=unpack(repo.previous())
+     if(confirm('恢复上次更换更新包或导入前的进度与扩展？离线时间照常结算。'))commit(next)
+   }catch(err){alert(err.message)}
+ }
+}
+async function startOffline(){
+ await loadArt()
+ const repo=createLocal({getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v)})
+ let current
+ try{current=repo.read()}catch{
+  current=bundle(fresh(Date.now()),[])
+  issue='原存档无法读取，已保护。当前为临时画面，请检查时间或恢复备份。'
+  alert(issue)
+ }
+ packs=current.packs;activate(packs)
+ const store=createStore(current.save)
+ function status(){
+  const warning=issue||(repo.temporary()?'此浏览器无法持久保存，关闭前请导出完整备份。':'')
+  el('storage').textContent=warning||'进度保存在本机。移动文件或更换浏览器前，请先导出完整备份。'
+  el('config').style.background=warning?'#ffae9c':''
+  el('recover').disabled=!repo.previous()
+  for(const id of ['backup','complete','addPack'])el(id).disabled=repo.locked()
+ }
+ store.subscribe((s,e)=>{
+   if(e.type==='replace'||repo.locked())return
+   try{repo.write(bundle(s,packs));if(issue){issue='';status()}}
+   catch{issue='自动保存失败，关闭前请导出完整备份。';status()}
+ })
+ status()
+ mount(store,repo,status)
+ if(repo.temporary())alert(el('storage').textContent)
+ window.addEventListener('storage',e=>{if(e.key===key||e.key===null){issue='其他窗口修改了存档，请重新打开。';status()}})
+ updates()
+}
+startOffline().catch(err=>{console.error(err);alert('请检查文件是否完整，再重新打开森林。')})
+
+})();
+</script>
+  </body>
+</html>
